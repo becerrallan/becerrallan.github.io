@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="vague">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sys://tu-nombre — Ingeniería en Computación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle architectural guide rails & matte grain -->
+  <div class="bg-rails" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <!-- ================= HEADER (Telemetry HUD + Pill Nav) ================= -->
+  <header class="site-header" id="top">
+    <!-- Top Linux Telemetry Strip -->
+    <div class="hud-strip" role="status" aria-label="Telemetría del sistema">
+      <div class="hud-strip__inner">
+        <div class="hud-group">
+          <span class="hud-chip">
+            <span class="hud-led" aria-hidden="true"></span>
+            <span class="hud-label">HOST</span>::<span class="hud-val">LINUX-6.12</span>
+          </span>
+          <span class="hud-chip">
+            <span class="hud-label">CPU</span>::<span class="hud-val" id="hud-cpu">14.2%</span>
+            <span class="hud-mini-bar" aria-hidden="true"><i id="hud-cpu-bar" style="width: 14%"></i></span>
+          </span>
+          <span class="hud-chip">
+            <span class="hud-label">MEM</span>::<span class="hud-val" id="hud-ram">4.2/16G</span>
+          </span>
+          <span class="hud-chip hud-chip--hide-sm">
+            <span class="hud-label">TEMP</span>::<span class="hud-val" id="hud-temp">43°C</span>
+          </span>
+          <span class="hud-chip hud-chip--hide-md">
+            <span class="hud-label">ADDR</span>::<span class="hud-val" id="hud-section">0x00_BOOT</span>
+          </span>
+        </div>
+        <div class="hud-group hud-group--right">
+          <span class="hud-chip hud-chip--hide-sm">
+            <span class="hud-label">UPTIME</span>::<span class="hud-val" id="hud-uptime">04:12:38</span>
+          </span>
+          <span class="hud-chip hud-chip--accent">
+            <span class="hud-label">STATE</span>::<span class="hud-val">DISPONIBLE</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main 3-Zone Header Bar -->
+    <div class="header-bar">
+      <!-- Left: Geometric Monogram -->
+      <a href="#inicio" class="brand-monogram" aria-label="Inicio">
+        <span class="mono-circle">I</span>
+        <span class="mono-pill">C</span>
+        <span class="brand-path">/home/dev</span>
+      </a>
+
+      <!-- Center: Floating Pill Nav + Command Palette Trigger -->
+      <div class="nav-cluster">
+        <nav class="nav-pill" aria-label="Navegación principal">
+          <a href="#inicio" class="nav-link is-active" data-section="inicio">
+            <span class="roll-mask"><span class="roll" data-text="Inicio">Inicio</span></span>
+          </a>
+          <a href="#proyectos" class="nav-link" data-section="proyectos">
+            <span class="roll-mask"><span class="roll" data-text="Proyectos">Proyectos</span></span>
+          </a>
+          <a href="#certificados" class="nav-link" data-section="certificados">
+            <span class="roll-mask"><span class="roll" data-text="Certificados">Certificados</span></span>
+          </a>
+          <a href="#stack" class="nav-link" data-section="stack">
+            <span class="roll-mask"><span class="roll" data-text="Stack">Stack</span></span>
+          </a>
+          <a href="#contacto" class="nav-link" data-section="contacto">
+            <span class="roll-mask"><span class="roll" data-text="Contacto">Contacto</span></span>
+          </a>
+        </nav>
+
+        <button class="icon-btn cmd-btn" id="open-cmd" type="button" title="Abrir paleta de comandos (Ctrl+K)" aria-label="Abrir paleta de comandos">
+          <span>⌘K</span>
+        </button>
+      </div>
+
+      <!-- Right: System Log + Theme Toggle -->
+      <div class="header-actions">
+        <button class="icon-btn" id="open-dmesg" type="button" title="Registro del sistema (dmesg)" aria-label="Ver registro del sistema">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          <span class="notif-dot" aria-hidden="true"></span>
+        </button>
+
+        <div class="theme-toggle" role="group" aria-label="Selector de tema Vague">
+          <button type="button" class="theme-btn" data-theme-set="vague-light" aria-label="Vague Claro" title="Vague Papel">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          <button type="button" class="theme-btn is-active" data-theme-set="vague" aria-label="Vague Oscuro" title="Vague Oscuro">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 0x00 HERO / SWISS HARDWARE DATASHEET ================= -->
+    <section class="hero section-observed" id="inicio" data-bank="0x00_BOOT">
+      <div class="container">
+        <div class="hero-frame reveal is-visible">
+          <!-- Top Datasheet Index Row -->
+          <div class="hero-meta-bar">
+            <span>SPEC // 0x00_PROFILE</span>
+            <span>INGENIERÍA EN COMPUTACIÓN</span>
+            <span id="hero-clock">SYS::2026</span>
+          </div>
+
+          <!-- Editorial Display Headline -->
+          <div class="hero-headline-block">
+            <p class="hero-index-tag">ARCHIVO TÉCNICO · PROYECTOS &amp; CREDENCIALES</p>
+            <h1 class="hero__title">
+              Tu Nombre
+              <span class="hero__title-sub">Software, Sistemas &amp; Infraestructura.</span>
+            </h1>
+          </div>
+
+          <!-- Lower Split Ledger (Statement + Authentic Linux Spec Table) -->
+          <div class="hero-ledger">
+            <div class="hero-ledger__left">
+              <p class="hero__subtitle">
+                Estudiante de <strong>Ingeniería en Computación</strong>. Construyo software modular, servicios backend y herramientas de sistemas bajo entornos Linux, cuidando tanto la arquitectura como la claridad de la interfaz.
+              </p>
+
+              <div class="hero__cta">
+                <a href="#proyectos" class="btn btn--primary">
+                  <span>Explorar Proyectos</span>
+                  <span class="btn__mono">0x01 ↓</span>
+                </a>
+                <a href="#certificados" class="btn btn--ghost">
+                  <span>Certificados</span>
+                  <span class="btn__mono">0x02</span>
+                </a>
+              </div>
+
+              <div class="hero__links">
+                <a href="https://github.com" target="_blank" rel="noreferrer" class="meta-link">GITHUB ↗</a>
+                <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="meta-link">LINKEDIN ↗</a>
+                <a href="#contacto" class="meta-link">CV / CONTACTO ↗</a>
+              </div>
+            </div>
+
+            <aside class="spec-sheet" aria-label="Especificaciones del perfil">
+              <div class="spec-sheet__head">
+                <span>/PROC/SYS_PROFILE</span>
+                <span>REV 2026.1</span>
+              </div>
+              <dl class="spec-list">
+                <div class="spec-row">
+                  <dt>CARRERA</dt>
+                  <dd>Ingeniería en Computación</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>ENFOQUE</dt>
+                  <dd>Sistemas · Backend · Web · Linux</dd>
+                </div>
+                <a href="#proyectos" class="spec-row spec-row--link">
+                  <dt>0x01 PROYECTOS</dt>
+                  <dd><span>05 módulos montados</span><i>↗</i></dd>
+                </a>
+                <a href="#certificados" class="spec-row spec-row--link">
+                  <dt>0x02 CERTIFICADOS</dt>
+                  <dd><span>06 credenciales verificadas</span><i>↗</i></dd>
+                </a>
+                <a href="#stack" class="spec-row spec-row--link">
+                  <dt>0x03 STACK</dt>
+                  <dd><span>C/C++ · Python · TS · Docker</span><i>↗</i></dd>
+                </a>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span>SCROLL // 0x01</span>
+        <div class="scroll-cue__line"></div>
+      </div>
+    </section>
+
+    <!-- ================= 0x01 INTERACTIVE PROJECT ROULETTE ================= -->
+    <section class="section section-observed" id="proyectos" data-bank="0x01_PROJECTS">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">0x01 // RING_BUFFER :: PROYECTOS</span>
+            <h2 class="section-title">Ruleta de Proyectos</h2>
+          </div>
+          <p class="section-desc">
+            Gira el anillo de módulos haciendo <strong>clic en las tarjetas</strong>, <strong>arrastrando</strong>, o usando las <strong>flechas</strong> para inspeccionar cada proyecto.
+          </p>
+        </div>
+
+        <!-- Dual-Arc Roulette Stage (Inspired by Carter Ogunsola, adapted as Linux Memory Ring) -->
+        <div class="roulette-shell reveal" id="roulette-stage" tabindex="0" aria-label="Ruleta interactiva de proyectos">
+          <div class="roulette-hud">
+            <span class="roulette-hud__item">BUFFER::CIRCULAR_RING</span>
+            <span class="roulette-hud__item" id="roulette-addr">ADDR::0x01A0</span>
+            <span class="roulette-hud__hint">DRAG / CLICK / ↑ ↓</span>
+          </div>
+
+          <div class="roulette-grid">
+            <!-- LEFT ARC: Curved Project Preview Cards -->
+            <div class="wheel-left" id="wheel-left" aria-label="Tarjetas de proyectos">
+              <!-- Populated by script.js -->
+            </div>
+
+            <!-- CENTER READOUT: Mechanical Drum Info -->
+            <div class="roulette-center">
+              <div class="drum-counter">
+                <span class="drum-index" id="proj-index">N°01 / 05</span>
+                <span class="drum-status" id="proj-status">MOUNTED</span>
+              </div>
+
+              <div class="drum-title-wrap">
+                <h3 class="drum-title" id="proj-title">KernelWatch Monitor</h3>
+              </div>
+
+              <p class="drum-desc" id="proj-desc">
+                Monitor de telemetría en tiempo real para servidores Linux con recolección en eBPF y panel web de baja latencia.
+              </p>
+
+              <div class="drum-chips" id="proj-chips">
+                <!-- Populated by script.js -->
+              </div>
+
+              <div class="drum-actions">
+                <a href="#" class="btn btn--primary btn--sm" id="proj-demo" target="_blank" rel="noreferrer">
+                  <span>Ver Demo</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href="#" class="btn btn--ghost btn--sm" id="proj-repo" target="_blank" rel="noreferrer">
+                  <span>Código</span>
+                  <span class="btn__mono">git</span>
+                </a>
+              </div>
+
+              <div class="roulette-controls">
+                <button type="button" class="ctrl-btn" id="prev-proj" aria-label="Proyecto anterior">
+                  ↑ <span>Anterior</span>
+                </button>
+                <div class="ctrl-dots" id="proj-dots" aria-label="Indicadores de proyecto"></div>
+                <button type="button" class="ctrl-btn" id="next-proj" aria-label="Proyecto siguiente">
+                  <span>Siguiente</span> ↓
+                </button>
+              </div>
+            </div>
+
+            <!-- RIGHT ARC: Mirrored Hardware/Chip Module Tiles -->
+            <div class="wheel-right" id="wheel-right" aria-label="Módulos de memoria sincronizados">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 0x02 CERTIFICATES (MEMORY MODULES + SCROLL REVEAL) ================= -->
+    <section class="section section-observed" id="certificados" data-bank="0x02_CERTS">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">0x02 // LSMOD :: CERTIFICADOS VERIFICADOS</span>
+            <h2 class="section-title">Módulos & Credenciales</h2>
+          </div>
+          <div class="filter-pills" role="tablist" aria-label="Filtrar certificados por categoría">
+            <button type="button" class="filter-pill is-active" data-filter="all">Todos</button>
+            <button type="button" class="filter-pill" data-filter="linux">Linux & Sistemas</button>
+            <button type="button" class="filter-pill" data-filter="cloud">Cloud & DevOps</button>
+            <button type="button" class="filter-pill" data-filter="dev">Desarrollo</button>
+          </div>
+        </div>
+
+        <div class="certs-grid" id="certs-grid">
+          <!-- Populated by script.js with staggered scroll reveal -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 0x03 STACK & ARCHITECTURE (BENTO MEMORY BANKS) ================= -->
+    <section class="section section-observed" id="stack" data-bank="0x03_STACK">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">0x03 // HARDWARE_BUS :: STACK TÉCNICO</span>
+            <h2 class="section-title">Bancos de Habilidades</h2>
+          </div>
+          <p class="section-desc">
+            Tecnologías organizadas por capas del sistema: desde bajo nivel y sistemas operativos hasta aplicaciones web modernas.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card reveal" style="--delay: 0ms">
+            <div class="bento-card__meta">
+              <span class="bento-addr">BANK_01</span>
+              <span class="bento-tag">CORE</span>
+            </div>
+            <h3>Lenguajes de Programación</h3>
+            <p class="bento-sub">Desarrollo de sistemas, scripting, algoritmos y backend.</p>
+            <div class="tag-cloud">
+              <span class="tech-tag">C / C++</span>
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">TypeScript</span>
+              <span class="tech-tag">Java</span>
+              <span class="tech-tag">Bash</span>
+              <span class="tech-tag">SQL</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal" style="--delay: 90ms">
+            <div class="bento-card__meta">
+              <span class="bento-addr">BANK_02</span>
+              <span class="bento-tag">OS / OPS</span>
+            </div>
+            <h3>Linux, Redes & DevOps</h3>
+            <p class="bento-sub">Administración de servidores, contenedores y automatización.</p>
+            <div class="tag-cloud">
+              <span class="tech-tag">Linux (Arch / Debian)</span>
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">Git & CI/CD</span>
+              <span class="tech-tag">Nginx</span>
+              <span class="tech-tag">SSH / Networking</span>
+              <span class="tech-tag">AWS</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal" style="--delay: 180ms">
+            <div class="bento-card__meta">
+              <span class="bento-addr">BANK_03</span>
+              <span class="bento-tag">APP</span>
+            </div>
+            <h3>Frameworks & Web</h3>
+            <p class="bento-sub">Interfaces rápidas, APIs REST y arquitecturas escalables.</p>
+            <div class="tag-cloud">
+              <span class="tech-tag">React / Next.js</span>
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">FastAPI</span>
+              <span class="tech-tag">Tailwind CSS</span>
+              <span class="tech-tag">REST / WebSockets</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal" style="--delay: 270ms">
+            <div class="bento-card__meta">
+              <span class="bento-addr">BANK_04</span>
+              <span class="bento-tag">DATA</span>
+            </div>
+            <h3>Bases de Datos & Herramientas</h3>
+            <p class="bento-sub">Persistencia, caché, pruebas y flujo de ingeniería.</p>
+            <div class="tag-cloud">
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">MongoDB</span>
+              <span class="tech-tag">Redis</span>
+              <span class="tech-tag">Neovim / VS Code</span>
+              <span class="tech-tag">Postman</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 0x04 CONTACT / SSH TERMINAL ================= -->
+    <section class="section section--last section-observed" id="contacto" data-bank="0x04_SSH">
+      <div class="container">
+        <div class="ssh-card reveal">
+          <div class="ssh-card__bar">
+            <span class="ssh-tty">[ TTY0 :: SSH ]</span>
+            <span class="ssh-title">contacto@tunombre.dev</span>
+            <span class="ssh-status">PORT 22 · LISTEN</span>
+          </div>
+
+          <div class="ssh-card__body">
+            <p class="ssh-prompt">
+              <span class="prompt-user">visitor@linux</span>:<span class="prompt-path">~</span>$ ./iniciar_contacto.sh
+            </p>
+            <h2 class="ssh-heading">¿Construimos algo juntos?</h2>
+            <p class="ssh-text">
+              Abierto a prácticas profesionales, proyectos de software, colaboración open-source y oportunidades en Ingeniería en Computación.
+            </p>
+
+            <div class="ssh-actions">
+              <button type="button" class="btn btn--primary" id="copy-email" data-email="tu.correo@ejemplo.com">
+                <span id="copy-email-label">Copiar correo: tu.correo@ejemplo.com</span>
+              </button>
+              <a href="https://github.com" target="_blank" rel="noreferrer" class="btn btn--ghost">GitHub ↗</a>
+              <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="btn btn--ghost">LinkedIn ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <span>© 2026 Tu Nombre · Ingeniería en Computación</span>
+      <span class="footer__mono">PROCESS EXITED WITH CODE 0</span>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS: Command Palette (Ctrl+K), dmesg, Certificate Detail ================= -->
+  <div class="modal-backdrop" id="cmd-modal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="cmd-title">
+      <div class="modal-head">
+        <span id="cmd-title" class="modal-kicker">COMMAND PALETTE :: ⌘K</span>
+        <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">ESC</button>
+      </div>
+      <div class="cmd-input-wrap">
+        <span class="cmd-prefix">$</span>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Escribe un comando o sección (ej. proyectos, certificados, tema)..." autocomplete="off" />
+      </div>
+      <ul class="cmd-list" id="cmd-list">
+        <!-- Populated by script.js -->
+      </ul>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="dmesg-modal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="dmesg-title">
+      <div class="modal-head">
+        <span id="dmesg-title" class="modal-kicker">DMESG :: REGISTRO DEL PORTAFOLIO</span>
+        <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">ESC</button>
+      </div>
+      <div class="dmesg-log">
+        <p><span>[ 0.000142]</span> boot: inicializando portafolio v0.1-prototype</p>
+        <p><span>[ 0.148920]</span> hud: telemetría simulada CPU/RAM/TEMP montada</p>
+        <p><span>[ 0.302110]</span> ring_buffer: 5 proyectos cargados en la ruleta interactiva</p>
+        <p><span>[ 0.491004]</span> lsmod: 6 certificados de ejemplo listos para personalizar</p>
+        <p><span>[ 0.612880]</span> ui: scroll-reveal activo via IntersectionObserver</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cert-modal" hidden>
+    <div class="modal-panel modal-panel--cert" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+      <div class="modal-head">
+        <span id="cert-modal-addr" class="modal-kicker">MOD_01 :: CREDENCIAL</span>
+        <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">ESC</button>
+      </div>
+      <div class="cert-modal-body">
+        <h3 id="cert-modal-title">Nombre del Certificado</h3>
+        <p id="cert-modal-issuer" class="cert-modal-meta">Institución · 2026</p>
+        <p id="cert-modal-desc" class="cert-modal-desc"></p>
+        <div class="cert-modal-hash">
+          <span>ID DE CREDENCIAL</span>
+          <code id="cert-modal-id">CERT-XXXX-2026</code>
+        </div>
+        <div class="cert-modal-actions">
+          <a href="#" id="cert-modal-url" target="_blank" rel="noreferrer" class="btn btn--primary btn--sm">
+            Verificar Credencial ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
