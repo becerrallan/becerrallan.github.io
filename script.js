@@ -226,7 +226,7 @@ const CERTIFICATES = [
     category: 'cloud',
     credId: 'AWS · FOUNDATIONAL',
     desc: 'Certificación oficial de AWS que valida conocimientos sólidos en arquitectura en la nube, seguridad IAM, redes VPC, modelo de responsabilidad compartida, cómputo y facturación.',
-    url: ''
+    url: 'https://www.credly.com/badges/e2284c7d-88ce-4e3f-b736-ed1fc4a651eb/public_url'
   },
   {
     addr: 'MOD_02',
@@ -236,7 +236,7 @@ const CERTIFICATES = [
     category: 'ai-data',
     credId: 'AWS · AI FOUNDATIONAL',
     desc: 'Certificación oficial de AWS en fundamentos de Inteligencia Artificial, Machine Learning, IA generativa, despliegue responsable y servicios de IA en AWS.',
-    url: ''
+    url: 'https://www.credly.com/badges/c84c0bbf-8057-474c-8215-54078bc17d7d/public_url'
   },
   {
     addr: 'MOD_03',
@@ -246,7 +246,7 @@ const CERTIFICATES = [
     category: 'cloud',
     credId: 'AWS ACADEMY · BADGE',
     desc: 'Diseño de arquitecturas altamente disponibles, escalables y seguras sobre AWS utilizando buenas prácticas de infraestructura en la nube.',
-    url: ''
+    url: 'https://www.credly.com/badges/a26994fd-cadf-4bba-8532-783a6b1b1b0f/public_url'
   },
   {
     addr: 'MOD_04',
@@ -256,7 +256,7 @@ const CERTIFICATES = [
     category: 'ai-data',
     credId: 'AWS ACADEMY · DATA',
     desc: 'Ingesta, transformación, almacenamiento y canalización de datos en la nube con servicios gestionados de analítica y arquitectura de datos en AWS.',
-    url: ''
+    url: 'https://www.credly.com/badges/08d517ea-b7dc-4f5a-b466-84086b0e5281/public_url'
   },
   {
     addr: 'MOD_05',
@@ -266,7 +266,7 @@ const CERTIFICATES = [
     category: 'security',
     credId: 'CISCO · VERIFIED',
     desc: 'Fundamentos de ciberseguridad, amenazas y vulnerabilidades comunes, protección de datos, redes seguras y principios de defensa informática.',
-    url: ''
+    url: 'https://www.credly.com/badges/b31718bc-9df7-48df-bb8c-98fc938d2e30/public_url'
   }
 ];
 
