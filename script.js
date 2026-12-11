@@ -50,6 +50,79 @@ const PROJECTS = [
   {
     id: '02',
     addr: '0x02B4',
+    title: 'Asistente Financiero con IA',
+    desc: 'Chatbot desarrollado en Python para WhatsApp durante el Hackathon de Agentes de IA. Gestiona finanzas personales, registra ingresos y egresos y asigna presupuestos personalizados.',
+    stack: 'Python · AI Agents',
+    tags: ['Python', 'Agentes de IA', 'WhatsApp Bot', 'APIs', 'Automatización'],
+    layer: 'AI / BACKEND',
+    status: 'HACKATHON IA',
+    year: '2026',
+    accentDark: '#7fb4ca',
+    accentLight: '#3f7288',
+    bgDark: '#121719',
+    bgLight: '#e9eef0',
+    moodA: 'rgba(127, 180, 202, 0.14)',
+    moodB: 'rgba(139, 169, 193, 0.06)',
+    offsetX: 22,
+    offsetY: 10,
+    terminal: [
+      '$ python agent_finance.py --channel whatsapp',
+      '<span class="ok">[AGENT READY]</span> ingreso/egreso parser activo',
+      'BUDGET_ENGINE: alerta de presupuesto configurada'
+    ],
+    svg: `
+      <svg viewBox="0 0 420 150" width="100%" height="100%" preserveAspectRatio="none">
+        <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+          <line x1="0" y1="35" x2="420" y2="35"/><line x1="0" y1="75" x2="420" y2="75"/><line x1="0" y1="115" x2="420" y2="115"/>
+          <line x1="84" y1="0" x2="84" y2="150"/><line x1="168" y1="0" x2="168" y2="150"/><line x1="252" y1="0" x2="252" y2="150"/><line x1="336" y1="0" x2="336" y2="150"/>
+        </g>
+        <polyline fill="none" stroke="#7fb4ca" stroke-width="2" points="0,115 48,104 96,88 144,94 192,62 240,68 288,42 336,48 384,28 420,34"/>
+        <polyline fill="none" stroke="rgba(196,178,138,0.65)" stroke-width="1.3" stroke-dasharray="4 4" points="0,126 70,120 140,112 210,100 280,96 350,84 420,78"/>
+        <circle cx="288" cy="42" r="4" fill="#7fb4ca"/>
+        <circle cx="384" cy="28" r="4" fill="#dcdce0"/>
+      </svg>
+    `,
+    repo: 'https://github.com/becerrallan'
+  },
+  {
+    id: '03',
+    addr: '0x03C8',
+    title: 'Net-Zero Supply Chain',
+    desc: 'Plataforma logística enfocada en sostenibilidad de cadenas de suministro desarrollada en SpaceHACK for Sustainability (ASU), con procesamiento de datos y reconocimiento de participación destacada.',
+    stack: 'Data · Sustainability',
+    tags: ['Procesamiento de Datos', 'SpaceHACK ASU', 'Supply Chain', 'Innovación'],
+    layer: 'DATA / HACKATHON',
+    status: 'SPACEHACK ASU',
+    year: '2026',
+    accentDark: '#8ea89b',
+    accentLight: '#547364',
+    bgDark: '#131715',
+    bgLight: '#eaefec',
+    moodA: 'rgba(142, 168, 155, 0.14)',
+    moodB: 'rgba(196, 178, 138, 0.05)',
+    offsetX: -16,
+    offsetY: 12,
+    terminal: [
+      '$ supply-opt --mode net-zero --dataset asu_chain',
+      '<span class="ok">[OPTIMIZED]</span> rutas logísticas analizadas',
+      'CERT: Participación Destacada · SpaceHACK (ASU)'
+    ],
+    svg: `
+      <svg viewBox="0 0 420 150" width="100%" height="100%">
+        <g fill="none" stroke="rgba(142,168,155,0.34)" stroke-width="1.2">
+          <circle cx="210" cy="75" r="24"/><circle cx="210" cy="75" r="48"/><circle cx="210" cy="75" r="70"/>
+          <line x1="90" y1="75" x2="330" y2="75"/><line x1="210" y1="5" x2="210" y2="145"/>
+        </g>
+        <polyline fill="none" stroke="#8ea89b" stroke-width="1.8" points="148,96 186,56 238,48 274,88"/>
+        <circle cx="148" cy="96" r="4" fill="#dcdce0"/><circle cx="186" cy="56" r="4" fill="#8ea89b"/>
+        <circle cx="238" cy="48" r="4" fill="#c4b28a"/><circle cx="274" cy="88" r="4" fill="#8ea89b"/>
+      </svg>
+    `,
+    repo: 'https://github.com/becerrallan'
+  },
+  {
+    id: '04',
+    addr: '0x04D2',
     title: 'Laravel Auth & CRUD App',
     desc: 'Aplicación web backend en Laravel (PHP) con rutas protegidas por middleware de autenticación, panel de control Dashboard y gestión REST de usuarios, personas e intereses.',
     stack: 'Laravel · PHP',
@@ -63,8 +136,8 @@ const PROJECTS = [
     bgLight: '#f0eee8',
     moodA: 'rgba(196, 178, 138, 0.13)',
     moodB: 'rgba(139, 169, 193, 0.05)',
-    offsetX: 22,
-    offsetY: 10,
+    offsetX: 20,
+    offsetY: -10,
     terminal: [
       '$ php artisan route:list --middleware=auth',
       '<span class="ok">[PROTECTED]</span> /dashboard · /personas · /intereses',
@@ -91,8 +164,8 @@ const PROJECTS = [
     repo: 'https://github.com/becerrallan/Ejemploseg'
   },
   {
-    id: '03',
-    addr: '0x03C8',
+    id: '05',
+    addr: '0x05E6',
     title: '2D Platformer Engine',
     desc: 'Videojuego 2D desarrollado en Unity con arquitectura orientada a objetos en C#: gestión de estado, salud, colisiones, HUD dinámico, coleccionables y shaders personalizados.',
     stack: 'C# · Unity',
@@ -100,14 +173,14 @@ const PROJECTS = [
     layer: 'ARCHITECTURE / C#',
     status: 'COMPLETED',
     year: '2026',
-    accentDark: '#7fb4ca',
-    accentLight: '#3f7288',
-    bgDark: '#121719',
-    bgLight: '#e9eef0',
-    moodA: 'rgba(127, 180, 202, 0.14)',
-    moodB: 'rgba(139, 169, 193, 0.06)',
-    offsetX: -16,
-    offsetY: 12,
+    accentDark: '#a395b8',
+    accentLight: '#6d6185',
+    bgDark: '#16141a',
+    bgLight: '#eeecf2',
+    moodA: 'rgba(163, 149, 184, 0.14)',
+    moodB: 'rgba(139, 169, 193, 0.05)',
+    offsetX: -12,
+    offsetY: 6,
     terminal: [
       '$ unity-build --scripts Assets/Scripts/*.cs',
       '<span class="ok">[COMPILED]</span> GameManager · PlayerHealth · HeartsHUD',
@@ -119,101 +192,15 @@ const PROJECTS = [
           <line x1="0" y1="35" x2="420" y2="35"/><line x1="0" y1="75" x2="420" y2="75"/><line x1="0" y1="115" x2="420" y2="115"/>
           <line x1="84" y1="0" x2="84" y2="150"/><line x1="168" y1="0" x2="168" y2="150"/><line x1="252" y1="0" x2="252" y2="150"/><line x1="336" y1="0" x2="336" y2="150"/>
         </g>
-        <g fill="none" stroke="#7fb4ca" stroke-width="1.8">
+        <g fill="none" stroke="#a395b8" stroke-width="1.8">
           <rect x="42" y="102" width="90" height="14"/><rect x="168" y="76" width="95" height="14"/><rect x="294" y="48" width="84" height="14"/>
         </g>
         <path d="M84,100 Q135,45 190,74 Q245,30 326,46" fill="none" stroke="rgba(196,178,138,0.75)" stroke-width="1.4" stroke-dasharray="4 4"/>
         <circle cx="84" cy="96" r="5" fill="#dcdce0"/>
-        <circle cx="336" cy="40" r="5" fill="#7fb4ca"/>
+        <circle cx="336" cy="40" r="5" fill="#a395b8"/>
       </svg>
     `,
     repo: 'https://github.com/becerrallan/ProyectoLenguajes'
-  },
-  {
-    id: '04',
-    addr: '0x04D2',
-    title: 'Android SQLite Manager',
-    desc: 'Aplicación móvil nativa para Android en Java y Kotlin con base de datos local SQLite, patrón Contract/DbHelper y generación dinámica de tablas y listados.',
-    stack: 'Java · SQLite',
-    tags: ['Java', 'Kotlin', 'Android SDK', 'SQLite', 'Gradle'],
-    layer: 'MOBILE / DATA',
-    status: 'ANDROID',
-    year: '2026',
-    accentDark: '#8ea89b',
-    accentLight: '#547364',
-    bgDark: '#131715',
-    bgLight: '#eaefec',
-    moodA: 'rgba(142, 168, 155, 0.14)',
-    moodB: 'rgba(196, 178, 138, 0.05)',
-    offsetX: 20,
-    offsetY: -10,
-    terminal: [
-      '$ ./gradlew assembleDebug --info',
-      '<span class="ok">[SQLITE]</span> FeedReaderDbHelper · DynamicTable ready',
-      'ACTIVITIES: MainActivity · Listado | Java + Kotlin'
-    ],
-    svg: `
-      <svg viewBox="0 0 420 150" width="100%" height="100%">
-        <g fill="#151a18" stroke="#8ea89b" stroke-width="1.3">
-          <rect x="148" y="14" width="124" height="122" rx="4"/>
-          <line x1="148" y1="36" x2="272" y2="36" stroke="rgba(142,168,155,0.4)"/>
-          <rect x="162" y="48" width="96" height="18" rx="1"/>
-          <rect x="162" y="74" width="96" height="18" rx="1"/>
-          <rect x="162" y="100" width="96" height="18" rx="1"/>
-        </g>
-        <g fill="#dcdce0" font-family="monospace" font-size="8.5" text-anchor="middle">
-          <text x="210" y="28">SQLITE_TABLE</text>
-          <text x="210" y="60">ROW_01 :: SYNC</text>
-          <text x="210" y="86">ROW_02 :: SYNC</text>
-          <text x="210" y="112">ROW_03 :: SYNC</text>
-        </g>
-      </svg>
-    `,
-    repo: 'https://github.com/becerrallan/ProyectoAndroid'
-  },
-  {
-    id: '05',
-    addr: '0x05E6',
-    title: 'RPG Logic Engine (Prolog)',
-    desc: 'Motor de programación lógica en Prolog que modela personajes, misiones, inventarios, armas y reglas de inferencia para evaluar requisitos y resolución de misiones.',
-    stack: 'Prolog · Logic',
-    tags: ['Prolog', 'Programación Lógica', 'Reglas de Inferencia', 'CS'],
-    layer: 'LOGIC / CS',
-    status: 'ACADEMIC',
-    year: '2026',
-    accentDark: '#a395b8',
-    accentLight: '#6d6185',
-    bgDark: '#16141a',
-    bgLight: '#eeecf2',
-    moodA: 'rgba(163, 149, 184, 0.14)',
-    moodB: 'rgba(139, 169, 193, 0.05)',
-    offsetX: -12,
-    offsetY: 6,
-    terminal: [
-      '?- puede_completar(allan, m3).',
-      '<span class="ok">true.</span> · regla inferida sobre inventario/armas',
-      'KB: personaje/3 · mision/4 · requiere/2'
-    ],
-    svg: `
-      <svg viewBox="0 0 420 150" width="100%" height="100%">
-        <g stroke="rgba(163,149,184,0.5)" stroke-width="1.2">
-          <line x1="210" y1="28" x2="135" y2="76"/><line x1="210" y1="28" x2="285" y2="76"/>
-          <line x1="135" y1="76" x2="92" y2="122"/><line x1="135" y1="76" x2="178" y2="122"/>
-          <line x1="285" y1="76" x2="245" y2="122"/><line x1="285" y1="76" x2="328" y2="122"/>
-        </g>
-        <g fill="#18161f" stroke="#a395b8" stroke-width="1.3">
-          <rect x="174" y="14" width="72" height="26" rx="2"/>
-          <rect x="98" y="63" width="74" height="26" rx="2"/><rect x="248" y="63" width="74" height="26" rx="2"/>
-          <rect x="64" y="110" width="56" height="24" rx="2"/><rect x="150" y="110" width="56" height="24" rx="2"/>
-          <rect x="217" y="110" width="56" height="24" rx="2"/><rect x="300" y="110" width="56" height="24" rx="2"/>
-        </g>
-        <g fill="#dcdce0" font-family="monospace" font-size="8.5" text-anchor="middle">
-          <text x="210" y="30">QUERY ?-</text><text x="135" y="79">MISION</text><text x="285" y="79">PERSONAJE</text>
-          <text x="92" y="125">REQ_1</text><text x="178" y="125">REQ_2</text><text x="245" y="125">INV</text><text x="328" y="125">ARMA</text>
-        </g>
-      </svg>
-    `,
-    repo: 'https://github.com/becerrallan/JuegoProlog'
   }
 ];
 
