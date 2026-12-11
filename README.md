@@ -3,9 +3,9 @@
 Prototipo en evolución de un portafolio personal con temática Linux / hardware de precisión y paleta **Vague / Steel**.
 
 ## Estructura actual
-- `index.html` — Cabecera con telemetría simulada (`CPU`, `MEM`, `TEMP`, `UPTIME`, `ADDR`), portada estilo ficha técnica (`/PROC/SYS_PROFILE`), ruleta de proyectos, certificados filtrables, stack técnico y contacto SSH.
-- `styles.css` — Tema oscuro/papel Vague (`IBM Plex Sans` + `IBM Plex Mono`), retícula arquitectónica de `1px` y animaciones *scroll reveal*.
-- `script.js` — Telemetría simulada, ruleta interactiva de doble arco, filtros de certificados, paleta de comandos (`Ctrl+K`) y modal `dmesg`.
+- `index.html` — Cabecera con telemetría simulada (`CPU`, `MEM`, `TEMP`, `UPTIME`, `ADDR`), portada estilo ficha técnica (`/PROC/SYS_PROFILE`), galería 3D de proyectos en profundidad Z (*scroll-locked* con Lenis), certificados filtrables, stack técnico y contacto SSH.
+- `styles.css` — Tema oscuro/papel Vague (`IBM Plex Sans` + `IBM Plex Mono`), retícula arquitectónica de `1px`, túnel 3D en eje Z y animaciones *scroll reveal*.
+- `script.js` — Telemetría simulada, motor *Atmospheric Depth Gallery* con paralaje y efecto *scramble*, filtros de certificados, paleta de comandos (`Ctrl+K`) y modales de inspección.
 
 ## Vista previa local
 ```bash

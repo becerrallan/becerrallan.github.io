@@ -204,79 +204,55 @@
       </div>
     </section>
 
-    <!-- ================= 0x01 INTERACTIVE PROJECT ROULETTE ================= -->
-    <section class="section section-observed" id="proyectos" data-bank="0x01_PROJECTS">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker">0x01 // RING_BUFFER :: PROYECTOS</span>
-            <h2 class="section-title">Ruleta de Proyectos</h2>
+    <!-- ================= 0x01 ATMOSPHERIC DEPTH GALLERY (SCROLL-LOCKED Z-TUNNEL) ================= -->
+    <section class="depth-track section-observed" id="proyectos" data-bank="0x01_PROJECTS" aria-label="Galería de profundidad 3D de proyectos">
+      <div class="depth-viewport" id="depth-viewport">
+        <div class="atmo-glow" id="atmo-glow" aria-hidden="true"></div>
+        <canvas id="depth-canvas" aria-hidden="true"></canvas>
+        <div class="stage-hairlines" aria-hidden="true"></div>
+
+        <!-- Left Flanking Metadata -->
+        <aside class="flank-left">
+          <div class="flank-kicker">0x01 // DEPTH_TUNNEL</div>
+          <div class="flank-index">
+            <span class="flank-index__num" id="flank-num">01</span>
+            <span class="flank-index__total">/ 05</span>
           </div>
-          <p class="section-desc">
-            Gira el anillo de módulos haciendo <strong>clic en las tarjetas</strong>, <strong>arrastrando</strong>, o usando las <strong>flechas</strong> para inspeccionar cada proyecto.
+          <div class="flank-swatch" id="flank-swatch"></div>
+          <h2 class="flank-title" id="flank-title">KernelWatch Monitor</h2>
+          <p class="flank-desc" id="flank-desc">
+            Monitor de telemetría eBPF para servidores Linux con dashboard reactivo y baja latencia.
           </p>
+          <nav class="depth-nav" id="depth-nav" aria-label="Saltar a proyecto"></nav>
+        </aside>
+
+        <!-- Center 3D Z-Axis Tunnel -->
+        <div class="z-stage">
+          <div class="z-world" id="z-world"></div>
         </div>
 
-        <!-- Dual-Arc Roulette Stage (Inspired by Carter Ogunsola, adapted as Linux Memory Ring) -->
-        <div class="roulette-shell reveal" id="roulette-stage" tabindex="0" aria-label="Ruleta interactiva de proyectos">
-          <div class="roulette-hud">
-            <span class="roulette-hud__item">BUFFER::CIRCULAR_RING</span>
-            <span class="roulette-hud__item" id="roulette-addr">ADDR::0x01A0</span>
-            <span class="roulette-hud__hint">DRAG / CLICK / ↑ ↓</span>
+        <!-- Right Flanking Linux Technical Telemetry -->
+        <aside class="flank-right">
+          <div class="spec-block">
+            <div class="spec-line"><span>ADDR</span><span id="sp-addr">0x01A0</span></div>
+            <div class="spec-line"><span>STACK</span><span id="sp-stack">Python · eBPF</span></div>
+            <div class="spec-line"><span>LAYER</span><span id="sp-layer">KERNEL / OPS</span></div>
+            <div class="spec-line"><span>STATUS</span><span id="sp-status">PRODUCTION</span></div>
+            <div class="spec-line"><span>YEAR</span><span id="sp-year">2026</span></div>
           </div>
-
-          <div class="roulette-grid">
-            <!-- LEFT ARC: Curved Project Preview Cards -->
-            <div class="wheel-left" id="wheel-left" aria-label="Tarjetas de proyectos">
-              <!-- Populated by script.js -->
-            </div>
-
-            <!-- CENTER READOUT: Mechanical Drum Info -->
-            <div class="roulette-center">
-              <div class="drum-counter">
-                <span class="drum-index" id="proj-index">N°01 / 05</span>
-                <span class="drum-status" id="proj-status">MOUNTED</span>
-              </div>
-
-              <div class="drum-title-wrap">
-                <h3 class="drum-title" id="proj-title">KernelWatch Monitor</h3>
-              </div>
-
-              <p class="drum-desc" id="proj-desc">
-                Monitor de telemetría en tiempo real para servidores Linux con recolección en eBPF y panel web de baja latencia.
-              </p>
-
-              <div class="drum-chips" id="proj-chips">
-                <!-- Populated by script.js -->
-              </div>
-
-              <div class="drum-actions">
-                <a href="#" class="btn btn--primary btn--sm" id="proj-demo" target="_blank" rel="noreferrer">
-                  <span>Ver Demo</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-                <a href="#" class="btn btn--ghost btn--sm" id="proj-repo" target="_blank" rel="noreferrer">
-                  <span>Código</span>
-                  <span class="btn__mono">git</span>
-                </a>
-              </div>
-
-              <div class="roulette-controls">
-                <button type="button" class="ctrl-btn" id="prev-proj" aria-label="Proyecto anterior">
-                  ↑ <span>Anterior</span>
-                </button>
-                <div class="ctrl-dots" id="proj-dots" aria-label="Indicadores de proyecto"></div>
-                <button type="button" class="ctrl-btn" id="next-proj" aria-label="Proyecto siguiente">
-                  <span>Siguiente</span> ↓
-                </button>
-              </div>
-            </div>
-
-            <!-- RIGHT ARC: Mirrored Hardware/Chip Module Tiles -->
-            <div class="wheel-right" id="wheel-right" aria-label="Módulos de memoria sincronizados">
-              <!-- Populated by script.js -->
-            </div>
+          <div class="flank-actions">
+            <button type="button" class="act-btn act-btn--primary" id="btn-inspect">Inspeccionar Proyecto ↗</button>
+            <a href="https://github.com/becerrallan" id="sp-repo" target="_blank" rel="noreferrer" class="act-btn act-btn--ghost">Ver Código (GitHub)</a>
           </div>
+        </aside>
+
+        <!-- Bottom Depth Progress Telemetry -->
+        <div class="depth-footer">
+          <span id="lock-state">READY :: SCROLL PARA ENTRAR AL TÚNEL</span>
+          <div class="depth-progress-rail">
+            <div class="depth-progress-fill" id="depth-fill"></div>
+          </div>
+          <span class="depth-footer__hint">CLICK EN TARJETA PARA DETALLE</span>
         </div>
       </div>
     </section>
@@ -449,11 +425,34 @@
         <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">ESC</button>
       </div>
       <div class="dmesg-log">
-        <p><span>[ 0.000142]</span> boot: inicializando portafolio v0.1-prototype</p>
-        <p><span>[ 0.148920]</span> hud: telemetría simulada CPU/RAM/TEMP montada</p>
-        <p><span>[ 0.302110]</span> ring_buffer: 5 proyectos cargados en la ruleta interactiva</p>
+        <p><span>[ 0.000142]</span> boot: inicializando portafolio v0.3-vague</p>
+        <p><span>[ 0.148920]</span> hud: telemetría simulada CPU/MEM/TEMP montada</p>
+        <p><span>[ 0.302110]</span> depth_tunnel: 5 proyectos montados en eje Z con Lenis</p>
         <p><span>[ 0.491004]</span> lsmod: 6 certificados de ejemplo listos para personalizar</p>
         <p><span>[ 0.612880]</span> ui: scroll-reveal activo via IntersectionObserver</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="project-modal" hidden>
+    <div class="modal-panel modal-panel--cert" role="dialog" aria-modal="true" aria-labelledby="proj-modal-title">
+      <div class="modal-head">
+        <span id="proj-modal-addr" class="modal-kicker">0x01A0 :: INSPECT_MODULE</span>
+        <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">ESC</button>
+      </div>
+      <div class="cert-modal-body">
+        <h3 id="proj-modal-title">KernelWatch Monitor</h3>
+        <p id="proj-modal-meta" class="cert-modal-meta">KERNEL / OPS · 2026</p>
+        <p id="proj-modal-desc" class="cert-modal-desc"></p>
+        <div class="tag-cloud" id="proj-modal-tags" style="margin-bottom: 1.35rem;"></div>
+        <div class="cert-modal-actions" style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+          <a href="#" id="proj-modal-demo" target="_blank" rel="noreferrer" class="btn btn--primary btn--sm">
+            Ver Demo ↗
+          </a>
+          <a href="#" id="proj-modal-repo" target="_blank" rel="noreferrer" class="btn btn--ghost btn--sm">
+            Repositorio (GitHub)
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -481,6 +480,7 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
