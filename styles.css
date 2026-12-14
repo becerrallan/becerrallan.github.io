@@ -1602,6 +1602,242 @@ button {
 }
 
 /* ==========================================================================
+   VISUAL POLISH: BOOT PRELOADER, MAGNETIC/HEX, BORDER SPOTLIGHT, PROGRESS BUS
+   ========================================================================== */
+
+.boot-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem clamp(1.5rem, 4vw, 3.5rem);
+  transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.boot-curtain.is-done {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.boot-curtain__top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+
+.boot-curtain__mid {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.boot-curtain__bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: var(--accent-green);
+}
+
+.boot-curtain__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.boot-mono {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.boot-mono span {
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+}
+
+.boot-mono .c {
+  width: 36px;
+  border-radius: 50%;
+}
+
+.boot-mono .p {
+  width: 42px;
+  border-radius: 6px;
+  color: var(--accent-green);
+}
+
+.boot-counter {
+  font-family: var(--font-mono);
+  text-align: right;
+}
+
+.boot-counter__hex {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-green);
+}
+
+.boot-counter__pct {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-stagger-ready .hero-meta-bar,
+.hero-stagger-ready .hero-index-tag,
+.hero-stagger-ready .hero__title,
+.hero-stagger-ready .hero-ledger__left,
+.hero-stagger-ready .spec-sheet {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.hero-stagger-in .hero-meta-bar { animation: heroRise 0.55s var(--ease-out) 0.04s forwards; }
+.hero-stagger-in .hero-index-tag { animation: heroRise 0.55s var(--ease-out) 0.10s forwards; }
+.hero-stagger-in .hero__title { animation: heroRise 0.65s var(--ease-out) 0.16s forwards; }
+.hero-stagger-in .hero-ledger__left { animation: heroRise 0.65s var(--ease-out) 0.24s forwards; }
+.hero-stagger-in .spec-sheet { animation: heroRise 0.65s var(--ease-out) 0.32s forwards; }
+
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Global 1.5px Scroll Progress Bus */
+.global-progress-bus {
+  position: fixed;
+  top: 26px;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.global-progress-bus__fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent-green);
+  position: relative;
+  will-change: width;
+}
+
+.global-progress-bus__fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: 5px;
+  height: 3.5px;
+  background: var(--text);
+}
+
+/* Hero Magnetic & Spec Row Signal Bar */
+.is-magnetic {
+  transition: transform 0.28s var(--ease-out), border-color 0.2s, background 0.2s, color 0.2s;
+  will-change: transform;
+}
+
+.spec-row--link {
+  position: relative;
+}
+
+.spec-row--link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 2px;
+  height: 0;
+  background: var(--accent-green);
+  transform: translateY(-50%);
+  transition: height 0.25s var(--ease-out);
+}
+
+.spec-row--link:hover::before {
+  height: 62%;
+}
+
+/* 1px Border Spotlight on Certs, Stack & SSH */
+.cert-card,
+.bento-card,
+.ssh-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.cert-card::after,
+.bento-card::after,
+.ssh-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    240px circle at var(--mx, -500px) var(--my, -500px),
+    var(--accent-green),
+    transparent 68%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  z-index: 2;
+}
+
+.cert-card:hover::after,
+.bento-card:hover::after,
+.ssh-card:hover::after {
+  opacity: 1;
+}
+
+.tech-tag {
+  transition: border-color 0.2s ease, transform 0.22s var(--ease-out), color 0.2s ease;
+}
+
+.tech-tag:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  transform: translateY(-2px);
+}
+
+@keyframes certPopIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cert-card.is-filter-pop {
+  animation: certPopIn 0.42s var(--ease-out) var(--delay, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-curtain { display: none; }
+}
+
+/* ==========================================================================
    RESPONSIVE DESIGN
    ========================================================================== */
 

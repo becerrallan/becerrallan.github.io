@@ -13,6 +13,27 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Boot Preloader Curtain (~0.7s) -->
+  <div class="boot-curtain" id="boot-curtain" aria-hidden="true">
+    <div class="boot-curtain__top">
+      <span>BOOT // ALLAN_OS 6.12</span>
+      <span id="boot-stage-txt">MOUNTING MODULES...</span>
+    </div>
+    <div class="boot-curtain__mid"><div class="boot-curtain__bar" id="boot-bar"></div></div>
+    <div class="boot-curtain__bottom">
+      <div class="boot-mono"><span class="c">A</span><span class="p">B</span></div>
+      <div class="boot-counter">
+        <span class="boot-counter__hex" id="boot-hex">0x00</span>
+        <span class="boot-counter__pct" id="boot-pct">00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global 1.5px Scroll Progress Bus under Top Telemetry Strip -->
+  <div class="global-progress-bus" aria-hidden="true">
+    <div class="global-progress-bus__fill" id="global-progress-fill"></div>
+  </div>
+
   <!-- Subtle architectural guide rails & matte grain -->
   <div class="bg-rails" aria-hidden="true"></div>
   <div class="bg-grain" aria-hidden="true"></div>
@@ -426,9 +447,9 @@
         <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">ESC</button>
       </div>
       <div class="dmesg-log">
-        <p><span>[ 0.000142]</span> boot: inicializando portafolio v1.1-allan</p>
-        <p><span>[ 0.148920]</span> hud: telemetría simulada CPU/MEM/TEMP montada</p>
-        <p><span>[ 0.302110]</span> depth_tunnel: 5 proyectos con visuales a medida montados en eje Z</p>
+        <p><span>[ 0.000142]</span> boot: inicializando portafolio v1.2-allan</p>
+        <p><span>[ 0.148920]</span> hud: telemetría CPU/MEM/TEMP + progress bus 1.5px activos</p>
+        <p><span>[ 0.302110]</span> depth_tunnel: 5 proyectos con visuales a medida en eje Z</p>
         <p><span>[ 0.415000]</span> swarm_cursor: motor WebGL2 contorno + máscara SDF activo</p>
         <p><span>[ 0.491004]</span> lsmod: 5 credenciales verificadas (AWS &amp; Cisco) en Credly</p>
       </div>
