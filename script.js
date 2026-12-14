@@ -22,29 +22,7 @@ const PROJECTS = [
     moodB: 'rgba(196, 178, 138, 0.05)',
     offsetX: -18,
     offsetY: -8,
-    terminal: [
-      '$ psql -U postgres -d HomeStaging -f schema.sql',
-      '<span class="ok">[OK]</span> 257 registros restaurados · PL/pgSQL active',
-      'JDBC_POOL: localhost:5432 | JDK 21 · Maven 3.9'
-    ],
-    svg: `
-      <svg viewBox="0 0 420 150" width="100%" height="100%">
-        <g stroke="rgba(139,169,193,0.45)" stroke-width="1.2" fill="none">
-          <line x1="120" y1="75" x2="210" y2="38"/><line x1="120" y1="75" x2="210" y2="112"/>
-          <line x1="210" y1="38" x2="310" y2="75"/><line x1="210" y1="112" x2="310" y2="75"/>
-        </g>
-        <g fill="#161a1e" stroke="#8ba9c1" stroke-width="1.4">
-          <rect x="44" y="55" width="76" height="40" rx="2"/>
-          <rect x="170" y="18" width="84" height="38" rx="2"/>
-          <rect x="170" y="94" width="84" height="38" rx="2"/>
-          <rect x="308" y="55" width="80" height="40" rx="2"/>
-        </g>
-        <g fill="#dcdce0" font-family="monospace" font-size="9.5" text-anchor="middle">
-          <text x="82" y="78">JAVAFX UI</text><text x="212" y="40">JDBC / DAO</text>
-          <text x="212" y="116">PL/pgSQL</text><text x="348" y="78">POSTGRES 17</text>
-        </g>
-      </svg>
-    `,
+    image: 'assets/projects/01-homestaging.jpg',
     repo: 'https://github.com/becerrallan/ProyectoBaseDeDatos'
   },
   {
@@ -65,23 +43,7 @@ const PROJECTS = [
     moodB: 'rgba(139, 169, 193, 0.06)',
     offsetX: 22,
     offsetY: 10,
-    terminal: [
-      '$ python agent_finance.py --channel whatsapp',
-      '<span class="ok">[AGENT READY]</span> ingreso/egreso parser activo',
-      'BUDGET_ENGINE: alerta de presupuesto configurada'
-    ],
-    svg: `
-      <svg viewBox="0 0 420 150" width="100%" height="100%" preserveAspectRatio="none">
-        <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
-          <line x1="0" y1="35" x2="420" y2="35"/><line x1="0" y1="75" x2="420" y2="75"/><line x1="0" y1="115" x2="420" y2="115"/>
-          <line x1="84" y1="0" x2="84" y2="150"/><line x1="168" y1="0" x2="168" y2="150"/><line x1="252" y1="0" x2="252" y2="150"/><line x1="336" y1="0" x2="336" y2="150"/>
-        </g>
-        <polyline fill="none" stroke="#7fb4ca" stroke-width="2" points="0,115 48,104 96,88 144,94 192,62 240,68 288,42 336,48 384,28 420,34"/>
-        <polyline fill="none" stroke="rgba(196,178,138,0.65)" stroke-width="1.3" stroke-dasharray="4 4" points="0,126 70,120 140,112 210,100 280,96 350,84 420,78"/>
-        <circle cx="288" cy="42" r="4" fill="#7fb4ca"/>
-        <circle cx="384" cy="28" r="4" fill="#dcdce0"/>
-      </svg>
-    `,
+    image: 'assets/projects/02-whatsapp-ai.jpg',
     repo: 'https://github.com/becerrallan'
   },
   {
@@ -102,22 +64,7 @@ const PROJECTS = [
     moodB: 'rgba(196, 178, 138, 0.05)',
     offsetX: -16,
     offsetY: 12,
-    terminal: [
-      '$ supply-opt --mode net-zero --dataset asu_chain',
-      '<span class="ok">[OPTIMIZED]</span> rutas logísticas analizadas',
-      'CERT: Participación Destacada · SpaceHACK (ASU)'
-    ],
-    svg: `
-      <svg viewBox="0 0 420 150" width="100%" height="100%">
-        <g fill="none" stroke="rgba(142,168,155,0.34)" stroke-width="1.2">
-          <circle cx="210" cy="75" r="24"/><circle cx="210" cy="75" r="48"/><circle cx="210" cy="75" r="70"/>
-          <line x1="90" y1="75" x2="330" y2="75"/><line x1="210" y1="5" x2="210" y2="145"/>
-        </g>
-        <polyline fill="none" stroke="#8ea89b" stroke-width="1.8" points="148,96 186,56 238,48 274,88"/>
-        <circle cx="148" cy="96" r="4" fill="#dcdce0"/><circle cx="186" cy="56" r="4" fill="#8ea89b"/>
-        <circle cx="238" cy="48" r="4" fill="#c4b28a"/><circle cx="274" cy="88" r="4" fill="#8ea89b"/>
-      </svg>
-    `,
+    image: 'assets/projects/03-netzero.jpg',
     repo: 'https://github.com/becerrallan'
   },
   {
@@ -138,68 +85,28 @@ const PROJECTS = [
     moodB: 'rgba(139, 169, 193, 0.05)',
     offsetX: 20,
     offsetY: -10,
-    terminal: [
-      '$ php artisan route:list --middleware=auth',
-      '<span class="ok">[PROTECTED]</span> /dashboard · /personas · /intereses',
-      'AUTH_GUARD: session | MVC Controllers verified'
-    ],
-    svg: `
-      <svg viewBox="0 0 420 150" width="100%" height="100%">
-        <g stroke="rgba(196,178,138,0.45)" stroke-width="1.3" fill="none">
-          <line x1="98" y1="75" x2="165" y2="75"/><line x1="255" y1="75" x2="310" y2="42"/>
-          <line x1="255" y1="75" x2="310" y2="108"/>
-        </g>
-        <g fill="#191714" stroke="#c4b28a" stroke-width="1.4">
-          <rect x="26" y="54" width="72" height="42" rx="2"/>
-          <rect x="165" y="50" width="90" height="50" rx="2"/>
-          <rect x="310" y="24" width="84" height="36" rx="2"/>
-          <rect x="310" y="90" width="84" height="36" rx="2"/>
-        </g>
-        <g fill="#dcdce0" font-family="monospace" font-size="9.5" text-anchor="middle">
-          <text x="62" y="78">HTTP REQ</text><text x="210" y="78">AUTH GUARD</text>
-          <text x="352" y="45">DASHBOARD</text><text x="352" y="111">CRUD REST</text>
-        </g>
-      </svg>
-    `,
+    image: 'assets/projects/04-laravel-auth.jpg',
     repo: 'https://github.com/becerrallan/Ejemploseg'
   },
   {
     id: '05',
     addr: '0x05E6',
-    title: '2D Platformer Engine',
-    desc: 'Videojuego 2D desarrollado en Unity con arquitectura orientada a objetos en C#: gestión de estado, salud, colisiones, HUD dinámico, coleccionables y shaders personalizados.',
+    title: '2D Desert Platformer',
+    desc: 'Videojuego 2D en Unity y C# ambientado en el desierto: personaje saltando cactus de daño, hongos curativos, coleccionables, bandera meta y HUD de corazones con scripts modulares POO.',
     stack: 'C# · Unity',
-    tags: ['C#', 'Unity', 'OOP', 'ShaderLab', 'HLSL'],
-    layer: 'ARCHITECTURE / C#',
+    tags: ['C#', 'Unity 2D', 'POO', 'Tilemaps', 'Animaciones'],
+    layer: 'GAME DEV / C#',
     status: 'COMPLETED',
     year: '2026',
-    accentDark: '#a395b8',
-    accentLight: '#6d6185',
-    bgDark: '#16141a',
-    bgLight: '#eeecf2',
-    moodA: 'rgba(163, 149, 184, 0.14)',
+    accentDark: '#c4b28a',
+    accentLight: '#8c7853',
+    bgDark: '#171513',
+    bgLight: '#f2eee6',
+    moodA: 'rgba(196, 178, 138, 0.14)',
     moodB: 'rgba(139, 169, 193, 0.05)',
     offsetX: -12,
     offsetY: 6,
-    terminal: [
-      '$ unity-build --scripts Assets/Scripts/*.cs',
-      '<span class="ok">[COMPILED]</span> GameManager · PlayerHealth · HeartsHUD',
-      'SHADERS: HLSL/ShaderLab loaded · 60 FPS loop'
-    ],
-    svg: `
-      <svg viewBox="0 0 420 150" width="100%" height="100%" preserveAspectRatio="none">
-        <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
-          <line x1="0" y1="35" x2="420" y2="35"/><line x1="0" y1="75" x2="420" y2="75"/><line x1="0" y1="115" x2="420" y2="115"/>
-          <line x1="84" y1="0" x2="84" y2="150"/><line x1="168" y1="0" x2="168" y2="150"/><line x1="252" y1="0" x2="252" y2="150"/><line x1="336" y1="0" x2="336" y2="150"/>
-        </g>
-        <g fill="none" stroke="#a395b8" stroke-width="1.8">
-          <rect x="42" y="102" width="90" height="14"/><rect x="168" y="76" width="95" height="14"/><rect x="294" y="48" width="84" height="14"/>
-        </g>
-        <path d="M84,100 Q135,45 190,74 Q245,30 326,46" fill="none" stroke="rgba(196,178,138,0.75)" stroke-width="1.4" stroke-dasharray="4 4"/>
-        <circle cx="84" cy="96" r="5" fill="#dcdce0"/>
-        <circle cx="336" cy="40" r="5" fill="#a395b8"/>
-      </svg>
-    `,
+    image: 'assets/projects/05-desert-platformer.jpg',
     repo: 'https://github.com/becerrallan/ProyectoLenguajes'
   }
 ];
@@ -376,9 +283,8 @@ function initDepthGallery() {
         <span class="z-card__chrome-addr">${p.addr} // ${p.id}</span>
         <span>${p.layer}</span>
       </div>
-      <div class="z-card__art">
-        <div class="z-card__svg">${p.svg}</div>
-        <div class="z-card__terminal">${p.terminal.map((l) => `<div>${l}</div>`).join('')}</div>
+      <div class="z-card__media">
+        <img class="z-card__img" src="${p.image}" alt="${p.title}" loading="eager" />
         <span class="z-card__inspect-pill">CLICK PARA INSPECCIONAR ↗</span>
       </div>
     `;
@@ -614,7 +520,7 @@ function initDepthGallery() {
         card.style.zIndex = Math.round(100 - Math.abs(diff) * 20);
         card.style.opacity = opacity.toFixed(3);
         card.style.filter = blur > 0.25 ? `blur(${blur.toFixed(1)}px)` : 'none';
-        card.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        card.style.transform = `perspective(1200px) translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
       });
 
       drawAmbient(time, smoothVel, PROJECTS[nearestIdx]);
@@ -629,6 +535,11 @@ function initDepthGallery() {
 
 function openProjectModal(p) {
   document.getElementById('proj-modal-addr').textContent = `${p.addr} :: ${p.layer}`;
+  const imgEl = document.getElementById('proj-modal-img');
+  if (imgEl) {
+    imgEl.src = p.image;
+    imgEl.alt = p.title;
+  }
   document.getElementById('proj-modal-title').textContent = p.title;
   document.getElementById('proj-modal-meta').textContent = `${p.status} · ${p.year}`;
   document.getElementById('proj-modal-desc').textContent = p.desc;
@@ -806,6 +717,13 @@ const COMMANDS = [
     run: () => {
       const next = document.documentElement.getAttribute('data-theme') === 'vague' ? 'vague-light' : 'vague';
       document.querySelector(`[data-theme-set="${next}"]`).click();
+    }
+  },
+  {
+    label: 'cursor --toggle',
+    hint: 'SWARM ON / OFF',
+    run: () => {
+      if (window.__swarmCursor) window.__swarmCursor.toggle();
     }
   },
   { label: 'dmesg', hint: 'VER LOG', run: () => openModal('dmesg-modal') }

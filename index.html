@@ -426,11 +426,11 @@
         <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">ESC</button>
       </div>
       <div class="dmesg-log">
-        <p><span>[ 0.000142]</span> boot: inicializando portafolio v1.0-allan</p>
+        <p><span>[ 0.000142]</span> boot: inicializando portafolio v1.1-allan</p>
         <p><span>[ 0.148920]</span> hud: telemetría simulada CPU/MEM/TEMP montada</p>
-        <p><span>[ 0.302110]</span> depth_tunnel: 5 proyectos de github.com/becerrallan montados en eje Z</p>
-        <p><span>[ 0.491004]</span> lsmod: 5 credenciales verificadas (AWS &amp; Cisco) cargadas</p>
-        <p><span>[ 0.612880]</span> ui: scroll-reveal y Lenis activos</p>
+        <p><span>[ 0.302110]</span> depth_tunnel: 5 proyectos con visuales a medida montados en eje Z</p>
+        <p><span>[ 0.415000]</span> swarm_cursor: motor WebGL2 contorno + máscara SDF activo</p>
+        <p><span>[ 0.491004]</span> lsmod: 5 credenciales verificadas (AWS &amp; Cisco) en Credly</p>
       </div>
     </div>
   </div>
@@ -440,6 +440,9 @@
       <div class="modal-head">
         <span id="proj-modal-addr" class="modal-kicker">0x01A0 :: INSPECT_MODULE</span>
         <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">ESC</button>
+      </div>
+      <div class="proj-modal-media">
+        <img id="proj-modal-img" class="proj-modal-img" src="" alt="" />
       </div>
       <div class="cert-modal-body">
         <h3 id="proj-modal-title">KernelWatch Monitor</h3>
@@ -483,5 +486,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
   <script src="script.js"></script>
+  <script src="swarm-cursor.js"></script>
 </body>
 </html>
