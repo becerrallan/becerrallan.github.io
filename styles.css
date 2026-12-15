@@ -117,7 +117,7 @@ button {
   width: 100vw;
   height: 100vh;
   pointer-events: none;
-  z-index: 45;
+  z-index: 70;
 }
 
 .container {

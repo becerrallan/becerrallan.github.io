@@ -16,23 +16,19 @@
     return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
   }
 
+  // Strictly real bounded interactive buttons, pills, and cards (no invisible/fullscreen wrappers)
   const TARGET_SELECTOR = [
     'a.btn',
     'button.btn',
     '.act-btn',
     '.nav-pill',
-    '.brand-monogram',
     '.icon-btn',
     '.theme-toggle',
     '.filter-pill',
-    '.spec-sheet',
     '.cert-card',
     '.bento-card',
     '.ssh-card',
-    '.z-card.is-focal',
-    '.flank-left',
-    '.flank-right',
-    '.hero-frame'
+    '.z-card.is-focal'
   ].join(', ');
 
   class SwarmCursorEngine {
@@ -41,13 +37,13 @@
       this.active = false;
       this.rafId = null;
       this.theme = 'dark';
-      this.count = 620;
-      this.spread = 80;
-      this.size = 2.35;
+      this.count = 440;
+      this.spread = 76;
+      this.size = 2.05;
       this.swirl = 0.62;
       this.tail = 0.5;
-      this.trail = 0.65;
-      this.depth = 0.68;
+      this.trail = 0.62;
+      this.depth = 0.65;
       this.spinSign = 1;
       this.flashAge = 99;
       this.pointer = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5, seen: false };
@@ -162,7 +158,7 @@
           vHalf = vec2(halfL, halfW);
           vWorld = world;
           vSoft = soft;
-          vAlpha = clamp(0.32 + (near + 1.0) * 0.28, 0.2, 0.78);
+          vAlpha = clamp(0.2 + (near + 1.0) * 0.19, 0.14, 0.56);
           vGrain = aDepthGrain.y;
         }`;
 
@@ -199,9 +195,10 @@
           float mask = 1.0 - smoothstep(-edge, edge, d);
           if (mask < 0.005) discard;
 
+          // Soft organic falloff near container perimeter so particles never look razor-sliced
           if (uBoxMask > 0.01) {
             float bd = sdRoundBox(vWorld - uBox.xy, uBox.zw, uBoxR);
-            float outside = smoothstep(-0.5, 3.0, bd);
+            float outside = smoothstep(-6.0, 10.0, bd);
             mask *= mix(1.0, outside, uBoxMask);
             if (mask < 0.005) discard;
           }
@@ -524,9 +521,9 @@
 
           if (tr) {
             const { d, nx, ny } = this.rectSDF(x, y, tr);
-            const desired = 5 + band * this.home[i] * this.home[i];
+            const desired = 10 + band * this.home[i] * this.home[i];
             const err = d - desired;
-            const hold = d < 2 ? 320 : 88;
+            const hold = d < 6 ? 340 : 88;
             ax -= nx * err * hold;
             ay -= ny * err * hold;
             ax += (-ny * this.spinSign) * 145;
@@ -535,11 +532,16 @@
             const dx = px - x;
             const dy = py - y;
             const d = Math.hypot(dx, dy) + 1e-4;
-            const gather = 13 * (1 - 0.52 * this.tail);
+            const gather = 12 * (1 - 0.52 * this.tail);
             ax += dx * gather;
             ay += dy * gather;
-            if (d > spread) {
-              const pull = 30 * (1 - 0.52 * this.tail);
+            // Gentle hollow center right under the pointer tip so text stays ultra readable
+            if (d < 18) {
+              const pushOut = (1 - d / 18) * 420;
+              ax -= (dx / d) * pushOut;
+              ay -= (dy / d) * pushOut;
+            } else if (d > spread) {
+              const pull = 28 * (1 - 0.52 * this.tail);
               ax += (dx / d) * (d - spread) * pull;
               ay += (dy / d) * (d - spread) * pull;
             }
