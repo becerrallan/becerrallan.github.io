@@ -609,7 +609,7 @@
 
       const isLight = this.theme === 'light';
       const col = isLight ? hexToRgb01('#4e6f8a') : hexToRgb01('#8ba9c1');
-      const acc = isLight ? hexToRgb01('#8c7853') : hexToRgb01('#c4b28a');
+      const acc = isLight ? hexToRgb01('#3e607a') : hexToRgb01('#a8c4d9');
 
       gl.uniform2f(this.u.uRes, window.innerWidth, window.innerHeight);
       gl.uniform1f(this.u.uSize, this.size);
