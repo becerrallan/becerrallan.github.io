@@ -718,6 +718,17 @@ function openModal(id) {
   if (!el) return;
   el.hidden = false;
   if (lenis) lenis.stop();
+  if (id === 'cv-modal') {
+    const wrap = document.getElementById('cv-frame-wrap');
+    if (wrap && !wrap.querySelector('iframe')) {
+      const iframe = document.createElement('iframe');
+      iframe.id = 'cv-iframe';
+      iframe.className = 'cv-iframe';
+      iframe.title = 'Currículum Vitae de Allan Stalyn Becerra Contreras';
+      iframe.src = 'cv/CV-Allan-Becerra.pdf#view=FitH';
+      wrap.appendChild(iframe);
+    }
+  }
   if (id === 'cmd-modal') {
     const input = document.getElementById('cmd-input');
     input.value = '';
@@ -730,6 +741,8 @@ function closeAllModals() {
   document.querySelectorAll('.modal-backdrop').forEach((m) => {
     m.hidden = true;
   });
+  const wrap = document.getElementById('cv-frame-wrap');
+  if (wrap) wrap.innerHTML = '';
   if (lenis) lenis.start();
 }
 
@@ -747,6 +760,7 @@ const COMMANDS = [
       document.querySelector(`[data-theme-set="${next}"]`).click();
     }
   },
+  { label: 'cat ~/cv.pdf', hint: 'VER / DESCARGAR CV', run: () => openModal('cv-modal') },
   {
     label: 'cursor --toggle',
     hint: 'SWARM ON / OFF',
@@ -783,6 +797,9 @@ function renderCommands(query) {
 function initModalsAndActions() {
   document.getElementById('open-cmd').addEventListener('click', () => openModal('cmd-modal'));
   document.getElementById('open-dmesg').addEventListener('click', () => openModal('dmesg-modal'));
+  document.querySelectorAll('[data-open-cv]').forEach((btn) => {
+    btn.addEventListener('click', () => openModal('cv-modal'));
+  });
   document.getElementById('cmd-input').addEventListener('input', (e) => renderCommands(e.target.value));
 
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {

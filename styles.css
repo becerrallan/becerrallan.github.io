@@ -1731,6 +1731,41 @@ button {
   color: var(--accent-green);
 }
 
+/* CV Preview Modal */
+.modal-panel--cv {
+  width: min(860px, 100%);
+  height: min(86vh, 820px);
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-modal-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.btn--xs {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  border-radius: var(--radius-sm);
+}
+
+.cv-frame-wrap {
+  flex: 1;
+  background: #101013;
+  min-height: 0;
+}
+
+.cv-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
 /* ==========================================================================
    VISUAL POLISH: BOOT PRELOADER, MAGNETIC/HEX, BORDER SPOTLIGHT, PROGRESS BUS
    ========================================================================== */
