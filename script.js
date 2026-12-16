@@ -390,21 +390,10 @@ const CERTIFICATES = [
 ];
 
 /* ==========================================================================
-   SMOOTH SCROLL (LENIS)
+   NATIVE SMOOTH ANCHOR NAVIGATION (NO WHEEL HIJACKING)
    ========================================================================== */
 
-let lenis = null;
-
-function initLenis() {
-  if (typeof Lenis !== 'undefined') {
-    lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true
-    });
-  }
-
-  // Smooth anchor scrolling across header links and CTAs
+function initSmoothAnchors() {
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const targetId = anchor.getAttribute('href');
@@ -420,11 +409,8 @@ function initLenis() {
 function scrollToTarget(el) {
   if (!el) return;
   const offset = el.id === 'proyectos' ? 0 : -92;
-  if (lenis) {
-    lenis.scrollTo(el, { offset, duration: 1.05 });
-  } else {
-    el.scrollIntoView({ behavior: 'smooth' });
-  }
+  const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY + offset);
+  window.scrollTo({ top, behavior: 'smooth' });
 }
 
 /* ==========================================================================
@@ -538,11 +524,7 @@ function initDepthGallery() {
     const trackTop = trackEl.offsetTop;
     const scrollable = trackEl.offsetHeight - window.innerHeight;
     const targetY = trackTop + (idx / (PROJECTS.length - 1)) * scrollable;
-    if (lenis) {
-      lenis.scrollTo(targetY, { duration: 1.05 });
-    } else {
-      window.scrollTo({ top: targetY, behavior: 'smooth' });
-    }
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
   }
 
   // Cipher / scramble text transition
@@ -698,15 +680,13 @@ function initDepthGallery() {
   }
 
   function raf(time) {
-    if (lenis) lenis.raf(time);
-
     const rect = trackEl.getBoundingClientRect();
     const scrollable = Math.max(1, trackEl.offsetHeight - window.innerHeight);
     const inViewport = rect.bottom > 0 && rect.top < window.innerHeight;
     const rawProgress = Math.max(0, Math.min(1, -rect.top / scrollable));
     const targetZ = rawProgress * (PROJECTS.length - 1);
 
-    smoothZ += (targetZ - smoothZ) * 0.1;
+    smoothZ += (targetZ - smoothZ) * 0.12;
     const instantVel = smoothZ - lastZ;
     lastZ = smoothZ;
     smoothVel += (instantVel - smoothVel) * 0.14;
@@ -938,7 +918,6 @@ function openModal(id) {
   const el = document.getElementById(id);
   if (!el) return;
   el.hidden = false;
-  if (lenis) lenis.stop();
   if (id === 'cv-modal') {
     const wrap = document.getElementById('cv-frame-wrap');
     if (wrap && !wrap.querySelector('iframe')) {
@@ -964,7 +943,6 @@ function closeAllModals() {
   });
   const wrap = document.getElementById('cv-frame-wrap');
   if (wrap) wrap.innerHTML = '';
-  if (lenis) lenis.start();
 }
 
 const COMMANDS = [
@@ -1301,7 +1279,7 @@ function initGlobalProgressBus() {
 
 document.addEventListener('DOMContentLoaded', () => {
   initBootPreloader();
-  initLenis();
+  initSmoothAnchors();
   initTelemetryHUD();
   initDepthGallery();
   renderCertificates('all');
