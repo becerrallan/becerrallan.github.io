@@ -1473,7 +1473,104 @@ button {
 }
 
 /* ==========================================================================
-   0x04 SSH CONTACT CARD & FOOTER
+   0x03b SYSLOG TIMELINE (TRAYECTORIA & LOGROS)
+   ========================================================================== */
+
+.syslog-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+
+.syslog-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.5rem;
+  padding: 1.4rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s ease;
+}
+
+.syslog-item:last-child {
+  border-bottom: none;
+}
+
+.syslog-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 2px;
+  height: 0;
+  background: var(--accent-green);
+  transform: translateY(-50%);
+  transition: height 0.25s var(--ease-out);
+}
+
+.syslog-item:hover {
+  background: var(--bg-card);
+}
+
+.syslog-item:hover::before {
+  height: 60%;
+}
+
+.syslog-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+}
+
+.syslog-date {
+  font-size: 0.74rem;
+  color: var(--text);
+  letter-spacing: 0.05em;
+}
+
+.syslog-badge {
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  padding: 0.18rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  color: var(--text-dim);
+  border-radius: var(--radius-sm);
+}
+
+.syslog-badge--accent {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  background: var(--accent-glow);
+}
+
+.syslog-body h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.syslog-org {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent-cyan);
+}
+
+.syslog-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  max-width: 68ch;
+}
+
+/* ==========================================================================
+   0x04 SSH CONTACT CARD & DIRECT FORM
    ========================================================================== */
 
 .ssh-card {
@@ -1506,6 +1603,102 @@ button {
 
 .ssh-card__body {
   padding: 2.25rem;
+}
+
+.ssh-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.ssh-col-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.ssh-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-left: 2rem;
+  border-left: 1px solid var(--border);
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ssh-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.ssh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ssh-field span {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.ssh-field input,
+.ssh-field textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  resize: vertical;
+}
+
+.ssh-field input::placeholder,
+.ssh-field textarea::placeholder {
+  color: var(--text-dim);
+}
+
+.ssh-field input:focus,
+.ssh-field textarea:focus {
+  border-color: var(--accent-green);
+  background: var(--bg-card);
+}
+
+.ssh-form__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.ssh-form__status {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+}
+
+.ssh-form__status.is-ok {
+  color: var(--accent-green);
+}
+
+.ssh-form__status.is-err {
+  color: #e07a7a;
 }
 
 .ssh-prompt {
@@ -2078,6 +2271,34 @@ button {
 
   .certs-grid,
   .bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .syslog-item {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+    padding: 1.15rem;
+  }
+
+  .syslog-meta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ssh-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .ssh-form {
+    padding-left: 0;
+    padding-top: 1.5rem;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .ssh-field-row {
     grid-template-columns: 1fr;
   }
 

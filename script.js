@@ -751,6 +751,7 @@ const COMMANDS = [
   { label: 'cd /proyectos', hint: '0x01_DEPTH_TUNNEL', run: () => scrollToTarget(document.getElementById('proyectos')) },
   { label: 'lsmod --certificados', hint: '0x02_CERTS', run: () => scrollToTarget(document.getElementById('certificados')) },
   { label: 'cat /proc/stack', hint: '0x03_STACK', run: () => scrollToTarget(document.getElementById('stack')) },
+  { label: 'cat /var/log/syslog', hint: '0x03b_TRAYECTORIA', run: () => scrollToTarget(document.getElementById('trayectoria')) },
   { label: 'ssh contacto', hint: '0x04_SSH', run: () => scrollToTarget(document.getElementById('contacto')) },
   {
     label: 'theme --toggle',
@@ -835,6 +836,62 @@ function initModalsAndActions() {
       copyLabel.textContent = `Copiar correo: ${email}`;
     }, 2200);
   });
+
+  // Direct Contact Form via FormSubmit AJAX (GitHub Pages friendly, no backend)
+  const form = document.getElementById('contact-form');
+  const statusEl = document.getElementById('cf-status');
+  const submitBtn = document.getElementById('cf-submit');
+  if (form && statusEl && submitBtn) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cf-name').value.trim();
+      const email = document.getElementById('cf-email').value.trim();
+      const message = document.getElementById('cf-message').value.trim();
+      const honey = form.querySelector('[name="_honey"]').value;
+      if (honey) return;
+
+      statusEl.className = 'ssh-form__status';
+      if (!name || !email || !message) {
+        statusEl.textContent = 'ERR :: COMPLETA TODOS LOS CAMPOS';
+        statusEl.classList.add('is-err');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        statusEl.textContent = 'ERR :: CORREO NO VÁLIDO';
+        statusEl.classList.add('is-err');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      statusEl.textContent = 'TX :: ENVIANDO PAQUETE...';
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/becerraallan2005@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            _subject: `[Portafolio] Nuevo mensaje de ${name}`,
+            _template: 'table'
+          })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        form.reset();
+        statusEl.textContent = 'OK :: MENSAJE ENVIADO (200)';
+        statusEl.classList.add('is-ok');
+      } catch {
+        statusEl.textContent = 'WARN :: SIN RED — USA COPIAR CORREO';
+        statusEl.classList.add('is-err');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
 }
 
 /* ==========================================================================

@@ -457,6 +457,71 @@
       </div>
     </section>
 
+    <!-- ================= 0x03b TIMELINE / SYSLOG (FORMACIÓN & LOGROS) ================= -->
+    <section class="section section--compact section-observed" id="trayectoria" data-bank="0x03b_SYSLOG" aria-label="Trayectoria y logros">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">0x03b // SYSLOG :: TRAYECTORIA &amp; LOGROS</span>
+            <h2 class="section-title">Formación &amp; Experiencia</h2>
+          </div>
+          <p class="section-desc">
+            Recorrido académico, hackatones internacionales y reconocimientos técnicos en Ingeniería en Ciencias de la Computación.
+          </p>
+        </div>
+
+        <ol class="syslog-list reveal">
+          <li class="syslog-item">
+            <div class="syslog-meta">
+              <span class="syslog-date">2024 — ACTUAL</span>
+              <span class="syslog-badge">EDUCATION</span>
+            </div>
+            <div class="syslog-body">
+              <h3>Ingeniería en Ciencias de la Computación (5to Semestre)</h3>
+              <p class="syslog-org">Universidad de Especialidades Espíritu Santo (UEES)</p>
+              <p class="syslog-desc">Formación en arquitectura de software, bases de datos relacionales (PostgreSQL/SQLite), desarrollo backend, nube AWS y fundamentos de ciberseguridad.</p>
+            </div>
+          </li>
+
+          <li class="syslog-item">
+            <div class="syslog-meta">
+              <span class="syslog-date">2026</span>
+              <span class="syslog-badge syslog-badge--accent">DISTINCIÓN</span>
+            </div>
+            <div class="syslog-body">
+              <h3>SpaceHACK for Sustainability — Participación Destacada</h3>
+              <p class="syslog-org">Arizona State University (ASU) · Hackathon Internacional</p>
+              <p class="syslog-desc">Ideación y desarrollo de la plataforma logística <em>Net-Zero Supply Chain</em> enfocada en sostenibilidad y análisis de datos bajo presión, obteniendo certificado oficial de participación destacada.</p>
+            </div>
+          </li>
+
+          <li class="syslog-item">
+            <div class="syslog-meta">
+              <span class="syslog-date">2026</span>
+              <span class="syslog-badge">HACKATHON</span>
+            </div>
+            <div class="syslog-body">
+              <h3>Hackathon de Agentes de IA</h3>
+              <p class="syslog-org">Asistente Financiero Conversacional en WhatsApp</p>
+              <p class="syslog-desc">Implementación en Python de un agente conversacional capaz de registrar ingresos/egresos y gestionar presupuestos personales en tiempo real desde WhatsApp.</p>
+            </div>
+          </li>
+
+          <li class="syslog-item">
+            <div class="syslog-meta">
+              <span class="syslog-date">2024</span>
+              <span class="syslog-badge">HONOR</span>
+            </div>
+            <div class="syslog-body">
+              <h3>Bachiller en Ciencias · Diploma Alumno Destacado</h3>
+              <p class="syslog-org">Colegio Rita Lecumberri</p>
+              <p class="syslog-desc">Reconocimiento al desempeño académico sobresaliente al culminar el bachillerato.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- ================= 0x04 CONTACT / SSH TERMINAL ================= -->
     <section class="section section--last section-observed" id="contacto" data-bank="0x04_SSH">
       <div class="container">
@@ -467,22 +532,49 @@
             <span class="ssh-status">PORT 22 · LISTEN</span>
           </div>
 
-          <div class="ssh-card__body">
-            <p class="ssh-prompt">
-              <span class="prompt-user">allan@linux</span>:<span class="prompt-path">~</span>$ ./iniciar_contacto.sh
-            </p>
-            <h2 class="ssh-heading">¿Construimos algo juntos?</h2>
-            <p class="ssh-text">
-              Abierto a prácticas profesionales, proyectos de backend, arquitectura Cloud en AWS y retos en ciberseguridad.
-            </p>
+          <div class="ssh-card__body ssh-grid">
+            <div class="ssh-col-info">
+              <p class="ssh-prompt">
+                <span class="prompt-user">allan@linux</span>:<span class="prompt-path">~</span>$ ./iniciar_contacto.sh
+              </p>
+              <h2 class="ssh-heading">¿Construimos algo juntos?</h2>
+              <p class="ssh-text">
+                Abierto a prácticas profesionales, proyectos de backend, arquitectura Cloud en AWS y retos en ciberseguridad. Escríbeme directo aquí o copia mi correo.
+              </p>
 
-            <div class="ssh-actions">
-              <button type="button" class="btn btn--primary" id="copy-email" data-email="becerraallan2005@gmail.com">
-                <span id="copy-email-label">Copiar correo: becerraallan2005@gmail.com</span>
-              </button>
-              <button type="button" class="btn btn--ghost" data-open-cv id="contact-cv-btn">Ver / Descargar CV (PDF) ↗</button>
-              <a href="https://github.com/becerrallan" target="_blank" rel="noreferrer" class="btn btn--ghost">GitHub ↗</a>
+              <div class="ssh-actions">
+                <button type="button" class="btn btn--ghost btn--sm" id="copy-email" data-email="becerraallan2005@gmail.com">
+                  <span id="copy-email-label">Copiar correo: becerraallan2005@gmail.com</span>
+                </button>
+                <button type="button" class="btn btn--ghost btn--sm" data-open-cv id="contact-cv-btn">Ver / Descargar CV (PDF) ↗</button>
+                <a href="https://github.com/becerrallan" target="_blank" rel="noreferrer" class="btn btn--ghost btn--sm">GitHub ↗</a>
+              </div>
             </div>
+
+            <form class="ssh-form" id="contact-form" novalidate>
+              <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="ssh-field-row">
+                <label class="ssh-field">
+                  <span>NOMBRE</span>
+                  <input type="text" name="name" id="cf-name" placeholder="Tu nombre o empresa" required />
+                </label>
+                <label class="ssh-field">
+                  <span>CORREO</span>
+                  <input type="email" name="email" id="cf-email" placeholder="nombre@empresa.com" required />
+                </label>
+              </div>
+              <label class="ssh-field">
+                <span>MENSAJE</span>
+                <textarea name="message" id="cf-message" rows="4" placeholder="Cuéntame sobre el proyecto, práctica u oportunidad..." required></textarea>
+              </label>
+              <div class="ssh-form__foot">
+                <span class="ssh-form__status" id="cf-status" role="status" aria-live="polite">READY :: SMTP_RELAY</span>
+                <button type="submit" class="btn btn--primary btn--sm" id="cf-submit">
+                  <span>Enviar Mensaje</span>
+                  <span class="btn__mono">→</span>
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       </div>
