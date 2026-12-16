@@ -108,6 +108,27 @@ const PROJECTS = [
     offsetY: 6,
     image: 'assets/projects/05-desert-platformer.jpg',
     repo: 'https://github.com/becerrallan/ProyectoLenguajes'
+  },
+  {
+    id: '06',
+    addr: '0x06F0',
+    title: 'Ecos del Umbral',
+    desc: 'Juego 2D Top-Down de puzzles y exploración dimensional en Unity 6 (URP 2D). Alterna en tiempo real entre el Mundo Real y el Mundo de los Ecos con siluetas fantasma y shaders HLSL.',
+    stack: 'Unity 6 · C# · HLSL',
+    tags: ['Unity 6 (URP 2D)', 'C#', 'ShaderLab', 'HLSL', 'Game Architecture'],
+    layer: 'GAME DEV / SHADERS',
+    status: 'UNITY 6',
+    year: '2026',
+    accentDark: '#a8c4d9',
+    accentLight: '#3e607a',
+    bgDark: '#13151b',
+    bgLight: '#ebeff4',
+    moodA: 'rgba(168, 196, 217, 0.14)',
+    moodB: 'rgba(139, 169, 193, 0.06)',
+    offsetX: 16,
+    offsetY: -6,
+    image: 'assets/projects/06-ecos-del-umbral.jpg',
+    repo: 'https://github.com/becerrallan/EntreDosMundos'
   }
 ];
 
@@ -364,6 +385,8 @@ function initDepthGallery() {
     applyDepthMood(p);
 
     document.getElementById('flank-num').textContent = p.id;
+    const totalEl = document.getElementById('flank-total');
+    if (totalEl) totalEl.textContent = `/ ${String(PROJECTS.length).padStart(2, '0')}`;
     scrambleText(document.getElementById('flank-title'), p.title);
     document.getElementById('flank-desc').textContent = p.desc;
 
@@ -478,8 +501,8 @@ function initDepthGallery() {
 
       const inTunnel = rect.top <= 10 && rect.bottom >= window.innerHeight - 10;
       if (rawProgress <= 0.003) lockState.textContent = 'READY :: SCROLL PARA ENTRAR AL TÚNEL';
-      else if (rawProgress >= 0.995) lockState.textContent = 'UNLOCKED :: CONTINUANDO A 0x02 ↓';
-      else lockState.textContent = `LOCKED :: LAYER 0${Math.round(smoothZ) + 1} / 05`;
+      else if (rawProgress >= 0.995) lockState.textContent = 'UNLOCKED :: CONTINUANDO A 0x01b ↓';
+      else lockState.textContent = `LOCKED :: LAYER ${String(Math.round(smoothZ) + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`;
 
       const nearestIdx = Math.max(0, Math.min(PROJECTS.length - 1, Math.round(smoothZ)));
       updateFlankingUI(nearestIdx, inTunnel);

@@ -745,7 +745,7 @@ button {
 
 .depth-track {
   position: relative;
-  height: 540vh;
+  height: 630vh;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -1140,6 +1140,136 @@ button {
   bottom: 0;
   width: 0%;
   background: var(--depth-accent, var(--accent-green));
+}
+
+/* ==========================================================================
+   0x01b REPOSITORY ARCHIVE INDEX (ls ~/repos)
+   ========================================================================== */
+
+.section--compact {
+  padding: 4.25rem 0 2rem;
+}
+
+.repo-archive__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.repo-archive__title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.repo-archive__all {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+
+.repo-table {
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+
+.repo-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 58px 1.5fr auto 84px;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.1rem 1.35rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s ease;
+}
+
+.repo-row:last-child {
+  border-bottom: none;
+}
+
+.repo-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 2px;
+  height: 0;
+  background: var(--accent-green);
+  transform: translateY(-50%);
+  transition: height 0.25s var(--ease-out);
+}
+
+.repo-row:hover {
+  background: var(--bg-card);
+}
+
+.repo-row:hover::before {
+  height: 62%;
+}
+
+.repo-row__addr {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  letter-spacing: 0.06em;
+}
+
+.repo-row:hover .repo-row__addr {
+  color: var(--accent-green);
+}
+
+.repo-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.repo-row__name {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.repo-row__desc {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.repo-row__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+.repo-row__tags span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+}
+
+.repo-row__link {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent-cyan);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.repo-row:hover .repo-row__link {
+  text-decoration: underline;
 }
 
 /* ==========================================================================
@@ -1914,6 +2044,17 @@ button {
   .certs-grid,
   .bento-grid {
     grid-template-columns: 1fr;
+  }
+
+  .repo-row {
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .repo-row__addr,
+  .repo-row__tags {
+    display: none;
   }
 
   .ssh-card__body {
