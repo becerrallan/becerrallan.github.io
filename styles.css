@@ -371,6 +371,12 @@ button {
   background: var(--bg-card-hover);
 }
 
+.lang-btn {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  min-width: 38px;
+}
+
 .notif-dot {
   position: absolute;
   top: 7px;
@@ -2249,24 +2255,153 @@ button {
 }
 
 @media (max-width: 760px) {
+  .container {
+    width: calc(100% - 1.5rem);
+  }
+
   .brand-path,
   .hud-chip--hide-sm,
-  .hud-chip--hide-md {
+  .hud-chip--hide-md,
+  .cmd-btn,
+  #open-dmesg {
     display: none;
   }
 
+  .hud-strip__inner {
+    width: calc(100% - 1.25rem);
+    font-size: 0.6rem;
+  }
+
+  .hud-group {
+    gap: 0.65rem;
+  }
+
   .header-bar {
+    width: calc(100% - 1.25rem);
+    height: 58px;
     grid-template-columns: auto 1fr auto;
+    gap: 0.5rem;
+  }
+
+  .mono-circle {
+    width: 26px;
+    height: 26px;
+    font-size: 0.72rem;
+  }
+
+  .mono-pill {
+    width: 30px;
+    height: 26px;
+    font-size: 0.72rem;
+  }
+
+  .nav-cluster {
+    min-width: 0;
+    justify-content: center;
   }
 
   .nav-pill {
     overflow-x: auto;
     max-width: 100%;
+    scrollbar-width: none;
+  }
+
+  .nav-pill::-webkit-scrollbar {
+    display: none;
   }
 
   .nav-link {
-    padding: 0.4rem 0.65rem;
-    font-size: 0.76rem;
+    padding: 0.36rem 0.62rem;
+    font-size: 0.72rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .cert-open-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hud-group:first-child .hud-chip:nth-child(3),
+  .ssh-status {
+    display: none;
+  }
+
+  .hero {
+    padding-top: calc(var(--header-h) + 1rem);
+    padding-bottom: 3.5rem;
+  }
+
+  .hero-meta-bar {
+    padding: 0.6rem 1rem;
+    font-size: 0.62rem;
+  }
+
+  .hero-headline-block {
+    padding: 1.75rem 1rem 1.5rem;
+  }
+
+  .hero-ledger__left {
+    padding: 1.35rem 1rem;
+  }
+
+  .spec-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem;
+  }
+
+  /* Crisp non-overlapping mobile 3D Depth Gallery layout */
+  .z-stage {
+    inset: calc(var(--header-h) + 8.5rem) 0 8.5rem 0;
+  }
+
+  .z-card {
+    width: min(360px, 90vw);
+  }
+
+  .flank-left {
+    top: calc(var(--header-h) + 0.6rem);
+    left: 1rem;
+    right: 1rem;
+    max-width: none;
+    width: auto;
+  }
+
+  .flank-kicker {
+    margin-bottom: 0.25rem;
+    font-size: 0.6rem;
+  }
+
+  .flank-index {
+    margin-bottom: 0.35rem;
+  }
+
+  .flank-index__num {
+    font-size: 1.7rem;
+  }
+
+  .flank-swatch {
+    margin-bottom: 0.4rem;
+  }
+
+  .flank-title {
+    font-size: 1.15rem;
+    margin-bottom: 0;
+  }
+
+  .flank-right {
+    bottom: 3.1rem;
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+  }
+
+  .depth-footer {
+    left: 1rem;
+    right: 1rem;
+    bottom: 0.9rem;
+    font-size: 0.58rem;
   }
 
   .certs-grid,
@@ -2314,6 +2449,10 @@ button {
   }
 
   .ssh-card__body {
-    padding: 1.5rem;
+    padding: 1.25rem;
+  }
+
+  .modal-panel--cv {
+    height: 82vh;
   }
 }

@@ -3,12 +3,200 @@
    Edit PROJECTS and CERTIFICATES below to plug in your real engineering work!
    ========================================================================== */
 
+let currentLang = localStorage.getItem('portfolio-lang') === 'en' ? 'en' : 'es';
+
+const I18N = {
+  es: {
+    page_title: 'Allan Becerra — Ingeniería en Ciencias de la Computación',
+    hud_state: 'DISPONIBLE',
+    nav_home: 'Inicio',
+    nav_projects: 'Proyectos',
+    nav_certs: 'Certificados',
+    nav_stack: 'Stack',
+    nav_contact: 'Contacto',
+    hero_meta_degree: 'UEES · ING. EN CIENCIAS DE LA COMPUTACIÓN',
+    hero_kicker: '5TO SEMESTRE · BACKEND · AWS CLOUD · CIBERSEGURIDAD',
+    hero_sub_headline: 'Backend, AWS Cloud & Seguridad.',
+    hero_bio: 'Estudiante de 5to semestre de <strong>Ingeniería en Ciencias de la Computación (UEES)</strong> con enfoque en <strong>desarrollo backend, APIs, AWS Cloud y ciberseguridad</strong>. Experiencia práctica construyendo sistemas con bases de datos relacionales, scripts y soluciones en hackatones.',
+    hero_cta_projects: 'Explorar Proyectos',
+    hero_cta_cv: 'Ver / Descargar CV',
+    link_email: 'CORREO ↗',
+    link_certs: 'CERTIFICADOS ↗',
+    spec_edu_k: 'FORMACIÓN',
+    spec_edu_v: 'UEES · Ing. Ciencias de la Computación (5to sem.)',
+    spec_focus_k: 'ENFOQUE',
+    spec_focus_v: 'Backend · AWS Cloud · Ciberseguridad',
+    spec_proj_k: '0x01 PROYECTOS',
+    spec_proj_v: '06 en túnel 3D · +3 en archivo',
+    spec_cert_k: '0x02 CERTIFICADOS',
+    spec_cert_v: '05 credenciales AWS & Cisco',
+    proj_inspect: 'Inspeccionar Proyecto ↗',
+    proj_code: 'Ver Código (GitHub)',
+    depth_hint: 'CLICK EN TARJETA PARA DETALLE',
+    depth_ready: 'READY :: SCROLL PARA ENTRAR AL TÚNEL',
+    depth_unlocked: 'UNLOCKED :: CONTINUANDO A 0x01b ↓',
+    card_pill: 'CLICK PARA INSPECCIONAR ↗',
+    repo_kicker: '0x01b // LS ~/REPOS :: ARCHIVO ADICIONAL',
+    repo_title: 'Otros Proyectos en GitHub',
+    repo_all: 'VER TODOS EN GITHUB ↗',
+    repo_07_desc: 'App Android nativa en Java & Kotlin con persistencia local SQLite (Contract/DbHelper) y renderizado dinámico de tablas.',
+    repo_08_desc: 'Motor de programación lógica declarativa que modela personajes, misiones, inventarios y reglas de inferencia.',
+    repo_09_name: 'Portafolio Linux / Vague',
+    repo_09_desc: 'Este sitio: túnel 3D en profundidad Z con Lenis, Swarm Cursor WebGL2 con máscara SDF y despliegue automático en GitHub Pages.',
+    certs_kicker: '0x02 // LSMOD :: CERTIFICADOS VERIFICADOS',
+    certs_title: 'Módulos & Credenciales',
+    filter_all: 'Todos',
+    filter_aidata: 'IA & Datos',
+    filter_sec: 'Ciberseguridad',
+    cert_open: 'Ver módulo →',
+    cert_verify: 'Verificar Credencial en Credly ↗',
+    stack_kicker: '0x03 // HARDWARE_BUS :: STACK TÉCNICO',
+    stack_title: 'Bancos de Habilidades',
+    stack_desc: 'Tecnologías organizadas por capas del sistema: desde bajo nivel y sistemas operativos hasta aplicaciones web modernas.',
+    bank1_t: 'Lenguajes de Programación',
+    bank1_d: 'Desarrollo backend, scripting, lógica y programación orientada a objetos.',
+    bank2_t: 'AWS Cloud & Datos',
+    bank2_d: 'Arquitectura en la nube, ingeniería de datos e IA fundacional en AWS.',
+    bank3_t: 'Frameworks & APIs',
+    bank3_d: 'Construcción de APIs, apps web con autenticación, escritorio JavaFX y móvil.',
+    bank4_t: 'Bases de Datos & Ciberseguridad',
+    bank4_d: 'Modelado relacional, persistencia y fundamentos de seguridad informática.',
+    sys_kicker: '0x03b // SYSLOG :: TRAYECTORIA & LOGROS',
+    sys_title: 'Formación & Experiencia',
+    sys_desc: 'Recorrido académico, hackatones internacionales y reconocimientos técnicos en Ingeniería en Ciencias de la Computación.',
+    sys1_date: '2024 — ACTUAL',
+    sys1_t: 'Ingeniería en Ciencias de la Computación (5to Semestre)',
+    sys1_d: 'Formación en arquitectura de software, bases de datos relacionales (PostgreSQL/SQLite), desarrollo backend, nube AWS y fundamentos de ciberseguridad.',
+    sys2_b: 'DISTINCIÓN',
+    sys2_t: 'SpaceHACK for Sustainability — Participación Destacada',
+    sys2_o: 'Arizona State University (ASU) · Hackathon Internacional',
+    sys2_d: 'Ideación y desarrollo de la plataforma logística <em>Net-Zero Supply Chain</em> enfocada en sostenibilidad y análisis de datos bajo presión, obteniendo certificado oficial de participación destacada.',
+    sys3_t: 'Hackathon de Agentes de IA',
+    sys3_o: 'Asistente Financiero Conversacional en WhatsApp',
+    sys3_d: 'Implementación en Python de un agente conversacional capaz de registrar ingresos/egresos y gestionar presupuestos personales en tiempo real desde WhatsApp.',
+    sys4_t: 'Bachiller en Ciencias · Diploma Alumno Destacado',
+    sys4_d: 'Reconocimiento al desempeño académico sobresaliente al culminar el bachillerato.',
+    contact_heading: '¿Construimos algo juntos?',
+    contact_text: 'Abierto a prácticas profesionales, proyectos de backend, arquitectura Cloud en AWS y retos en ciberseguridad. Escríbeme directo aquí o copia mi correo.',
+    contact_cv: 'Ver / Descargar CV (PDF) ↗',
+    copy_prefix: 'Copiar correo: ',
+    copy_ok: '✓ Correo copiado al portapapeles',
+    cf_name_lbl: 'NOMBRE',
+    cf_email_lbl: 'CORREO',
+    cf_msg_lbl: 'MENSAJE',
+    cf_name_ph: 'Tu nombre o empresa',
+    cf_email_ph: 'nombre@empresa.com',
+    cf_msg_ph: 'Cuéntame sobre el proyecto, práctica u oportunidad...',
+    cf_submit: 'Enviar Mensaje',
+    cf_err_empty: 'ERR :: COMPLETA TODOS LOS CAMPOS',
+    cf_err_email: 'ERR :: CORREO NO VÁLIDO',
+    cf_sending: 'TX :: ENVIANDO PAQUETE...',
+    cf_ok: 'OK :: MENSAJE ENVIADO (200)',
+    cf_warn: 'WARN :: SIN RED — USA COPIAR CORREO',
+    footer_copy: '© 2026 Allan Stalyn Becerra Contreras · Ingeniería en Ciencias de la Computación (UEES)'
+  },
+  en: {
+    page_title: 'Allan Becerra — Computer Science Engineering',
+    hud_state: 'AVAILABLE',
+    nav_home: 'Home',
+    nav_projects: 'Projects',
+    nav_certs: 'Certificates',
+    nav_stack: 'Stack',
+    nav_contact: 'Contact',
+    hero_meta_degree: 'UEES · COMPUTER SCIENCE ENGINEERING',
+    hero_kicker: '5TH SEMESTER · BACKEND · AWS CLOUD · CYBERSECURITY',
+    hero_sub_headline: 'Backend, AWS Cloud & Security.',
+    hero_bio: '5th-semester <strong>Computer Science Engineering (UEES)</strong> student focused on <strong>backend development, APIs, AWS Cloud, and cybersecurity</strong>. Hands-on experience building relational database systems, automation scripts, and hackathon solutions.',
+    hero_cta_projects: 'Explore Projects',
+    hero_cta_cv: 'View / Download CV',
+    link_email: 'EMAIL ↗',
+    link_certs: 'CERTIFICATES ↗',
+    spec_edu_k: 'EDUCATION',
+    spec_edu_v: 'UEES · Computer Science Eng. (5th sem.)',
+    spec_focus_k: 'FOCUS',
+    spec_focus_v: 'Backend · AWS Cloud · Cybersecurity',
+    spec_proj_k: '0x01 PROJECTS',
+    spec_proj_v: '06 in 3D tunnel · +3 in archive',
+    spec_cert_k: '0x02 CERTIFICATES',
+    spec_cert_v: '05 verified AWS & Cisco badges',
+    proj_inspect: 'Inspect Project ↗',
+    proj_code: 'View Code (GitHub)',
+    depth_hint: 'CLICK CARD FOR DETAILS',
+    depth_ready: 'READY :: SCROLL TO ENTER TUNNEL',
+    depth_unlocked: 'UNLOCKED :: CONTINUING TO 0x01b ↓',
+    card_pill: 'CLICK TO INSPECT ↗',
+    repo_kicker: '0x01b // LS ~/REPOS :: MORE REPOSITORIES',
+    repo_title: 'More Projects on GitHub',
+    repo_all: 'VIEW ALL ON GITHUB ↗',
+    repo_07_desc: 'Native Android app in Java & Kotlin with local SQLite persistence (Contract/DbHelper) and dynamic table rendering.',
+    repo_08_desc: 'Declarative logic programming engine in Prolog modeling characters, quests, inventories, and inference rules.',
+    repo_09_name: 'Linux / Vague Portfolio',
+    repo_09_desc: 'This site: Lenis Z-axis 3D depth tunnel, WebGL2 SDF Swarm Cursor, and automated deployment on GitHub Pages.',
+    certs_kicker: '0x02 // LSMOD :: VERIFIED CERTIFICATES',
+    certs_title: 'Modules & Credentials',
+    filter_all: 'All',
+    filter_aidata: 'AI & Data',
+    filter_sec: 'Cybersecurity',
+    cert_open: 'View module →',
+    cert_verify: 'Verify Credential on Credly ↗',
+    stack_kicker: '0x03 // HARDWARE_BUS :: TECH STACK',
+    stack_title: 'Skill Banks',
+    stack_desc: 'Technologies organized by system layer: from backend languages and cloud architecture to databases and security.',
+    bank1_t: 'Programming Languages',
+    bank1_d: 'Backend development, scripting, logic programming, and object-oriented design.',
+    bank2_t: 'AWS Cloud & Data',
+    bank2_d: 'Cloud architecture, data engineering pipelines, and foundational AWS AI services.',
+    bank3_t: 'Frameworks & APIs',
+    bank3_d: 'REST APIs, authenticated web applications, JavaFX desktop tools, and mobile apps.',
+    bank4_t: 'Databases & Cybersecurity',
+    bank4_d: 'Relational modeling, persistence layers, and cybersecurity foundations.',
+    sys_kicker: '0x03b // SYSLOG :: TIMELINE & ACHIEVEMENTS',
+    sys_title: 'Education & Experience',
+    sys_desc: 'Academic journey, international hackathons, and technical honors in Computer Science Engineering.',
+    sys1_date: '2024 — PRESENT',
+    sys1_t: 'B.S. in Computer Science Engineering (5th Semester)',
+    sys1_d: 'Coursework and practical engineering in software architecture, relational databases (PostgreSQL/SQLite), backend development, AWS Cloud, and cybersecurity.',
+    sys2_b: 'DISTINCTION',
+    sys2_t: 'SpaceHACK for Sustainability — Notable Participation',
+    sys2_o: 'Arizona State University (ASU) · International Hackathon',
+    sys2_d: 'Ideated and built the <em>Net-Zero Supply Chain</em> logistics platform focused on sustainability and data analysis under time pressure, earning an official certificate of notable participation.',
+    sys3_t: 'AI Agents Hackathon',
+    sys3_o: 'Conversational Finance Assistant on WhatsApp',
+    sys3_d: 'Built a Python conversational agent capable of logging income/expenses and managing custom personal budgets in real time via WhatsApp.',
+    sys4_t: 'High School Science Diploma · Honor Student Award',
+    sys4_d: 'Awarded for outstanding academic achievement upon graduation.',
+    contact_heading: 'Let’s build something together',
+    contact_text: 'Open to software internships, backend engineering projects, AWS Cloud architecture, and cybersecurity challenges. Send a message directly or copy my email.',
+    contact_cv: 'View / Download CV (PDF) ↗',
+    copy_prefix: 'Copy email: ',
+    copy_ok: '✓ Email copied to clipboard',
+    cf_name_lbl: 'NAME',
+    cf_email_lbl: 'EMAIL',
+    cf_msg_lbl: 'MESSAGE',
+    cf_name_ph: 'Your name or company',
+    cf_email_ph: 'name@company.com',
+    cf_msg_ph: 'Tell me about the project, internship, or role...',
+    cf_submit: 'Send Message',
+    cf_err_empty: 'ERR :: PLEASE FILL ALL FIELDS',
+    cf_err_email: 'ERR :: INVALID EMAIL ADDRESS',
+    cf_sending: 'TX :: TRANSMITTING PACKET...',
+    cf_ok: 'OK :: MESSAGE SENT (200)',
+    cf_warn: 'WARN :: OFFLINE — USE COPY EMAIL',
+    footer_copy: '© 2026 Allan Stalyn Becerra Contreras · Computer Science Engineering (UEES)'
+  }
+};
+
+function t(key) {
+  return (I18N[currentLang] && I18N[currentLang][key]) || I18N.es[key] || key;
+}
+
 const PROJECTS = [
   {
     id: '01',
     addr: '0x01A0',
     title: 'Home Staging DB System',
     desc: 'Sistema de gestión en Java 21 + JavaFX y PostgreSQL 17 para una empresa de home staging. Incluye esquema relacional normalizado, lógica PL/pgSQL y respaldos automatizados.',
+    descEn: 'Desktop management system built with Java 21, JavaFX, and PostgreSQL 17 for a home staging company. Features a normalized relational schema, PL/pgSQL routines, and automated backup scripts.',
     stack: 'Java · PostgreSQL',
     tags: ['Java 21', 'PostgreSQL 17', 'PL/pgSQL', 'JavaFX', 'Maven'],
     layer: 'BACKEND / DATABASE',
@@ -29,7 +217,9 @@ const PROJECTS = [
     id: '02',
     addr: '0x02B4',
     title: 'Asistente Financiero con IA',
+    titleEn: 'AI Finance Assistant (WhatsApp)',
     desc: 'Chatbot desarrollado en Python para WhatsApp durante el Hackathon de Agentes de IA. Gestiona finanzas personales, registra ingresos y egresos y asigna presupuestos personalizados.',
+    descEn: 'Python-powered WhatsApp chatbot built during the AI Agents Hackathon. Tracks personal finances, logs income/expenses, and monitors custom monthly budgets in real time.',
     stack: 'Python · AI Agents',
     tags: ['Python', 'Agentes de IA', 'WhatsApp Bot', 'APIs', 'Automatización'],
     layer: 'AI / BACKEND',
@@ -51,6 +241,7 @@ const PROJECTS = [
     addr: '0x03C8',
     title: 'Net-Zero Supply Chain',
     desc: 'Plataforma logística enfocada en sostenibilidad de cadenas de suministro desarrollada en SpaceHACK for Sustainability (ASU), con procesamiento de datos y reconocimiento de participación destacada.',
+    descEn: 'Sustainability-driven supply chain logistics platform built at SpaceHACK for Sustainability (ASU), featuring data processing and awarded an official notable participation distinction.',
     stack: 'Data · Sustainability',
     tags: ['Procesamiento de Datos', 'SpaceHACK ASU', 'Supply Chain', 'Innovación'],
     layer: 'DATA / HACKATHON',
@@ -72,6 +263,7 @@ const PROJECTS = [
     addr: '0x04D2',
     title: 'Laravel Auth & CRUD App',
     desc: 'Aplicación web backend en Laravel (PHP) con rutas protegidas por middleware de autenticación, panel de control Dashboard y gestión REST de usuarios, personas e intereses.',
+    descEn: 'Backend web application built with Laravel (PHP) featuring auth middleware-protected routes, an admin dashboard, and full RESTful CRUD for users, profiles, and interests.',
     stack: 'Laravel · PHP',
     tags: ['Laravel', 'PHP', 'Blade', 'Middleware Auth', 'SQL', 'Vite'],
     layer: 'WEB / SECURITY',
@@ -93,6 +285,7 @@ const PROJECTS = [
     addr: '0x05E6',
     title: '2D Desert Platformer',
     desc: 'Videojuego 2D en Unity y C# ambientado en el desierto: personaje saltando cactus de daño, hongos curativos, coleccionables, bandera meta y HUD de corazones con scripts modulares POO.',
+    descEn: 'Unity 2D desert platformer built with modular OOP C# scripts: cactus hazards, healing mushrooms, collectible coins, checkered goal flag, tilemaps, and a dynamic hearts HUD.',
     stack: 'C# · Unity',
     tags: ['C#', 'Unity 2D', 'POO', 'Tilemaps', 'Animaciones'],
     layer: 'GAME DEV / C#',
@@ -114,6 +307,7 @@ const PROJECTS = [
     addr: '0x06F0',
     title: 'Ecos del Umbral',
     desc: 'Juego 2D Top-Down de puzzles y exploración dimensional en Unity 6 (URP 2D). Alterna en tiempo real entre el Mundo Real y el Mundo de los Ecos con siluetas fantasma y shaders HLSL.',
+    descEn: '2D top-down dimensional puzzle adventure built in Unity 6 (URP 2D). Real-time switching between the Real World and Echo World with ghost silhouettes and custom HLSL shaders.',
     stack: 'Unity 6 · C# · HLSL',
     tags: ['Unity 6 (URP 2D)', 'C#', 'ShaderLab', 'HLSL', 'Game Architecture'],
     layer: 'GAME DEV / SHADERS',
@@ -138,9 +332,11 @@ const CERTIFICATES = [
     title: 'AWS Certified Cloud Practitioner',
     issuer: 'Amazon Web Services Training and Certification',
     year: 'Vence 27 nov 2029',
+    yearEn: 'Valid until Nov 27, 2029',
     category: 'cloud',
     credId: 'AWS · FOUNDATIONAL',
     desc: 'Certificación oficial de AWS que valida conocimientos sólidos en arquitectura en la nube, seguridad IAM, redes VPC, modelo de responsabilidad compartida, cómputo y facturación.',
+    descEn: 'Official AWS certification validating cloud architecture fundamentals, IAM security, VPC networking, shared responsibility model, core compute/storage services, and cloud economics.',
     url: 'https://www.credly.com/badges/e2284c7d-88ce-4e3f-b736-ed1fc4a651eb/public_url'
   },
   {
@@ -148,9 +344,11 @@ const CERTIFICATES = [
     title: 'AWS Certified AI Practitioner',
     issuer: 'Amazon Web Services Training and Certification',
     year: 'Vence 25 sept 2029',
+    yearEn: 'Valid until Sep 25, 2029',
     category: 'ai-data',
     credId: 'AWS · AI FOUNDATIONAL',
     desc: 'Certificación oficial de AWS en fundamentos de Inteligencia Artificial, Machine Learning, IA generativa, despliegue responsable y servicios de IA en AWS.',
+    descEn: 'Official AWS certification covering Artificial Intelligence, Machine Learning, generative AI fundamentals, responsible AI governance, and AWS managed AI services.',
     url: 'https://www.credly.com/badges/c84c0bbf-8057-474c-8215-54078bc17d7d/public_url'
   },
   {
@@ -158,9 +356,11 @@ const CERTIFICATES = [
     title: 'AWS Academy Graduate — Cloud Architecting',
     issuer: 'Amazon Web Services Training and Certification',
     year: 'Emitido 7 dic 2026',
+    yearEn: 'Issued Dec 7, 2026',
     category: 'cloud',
     credId: 'AWS ACADEMY · BADGE',
     desc: 'Diseño de arquitecturas altamente disponibles, escalables y seguras sobre AWS utilizando buenas prácticas de infraestructura en la nube.',
+    descEn: 'Hands-on training badge in designing highly available, scalable, and resilient cloud architectures following AWS Well-Architected best practices.',
     url: 'https://www.credly.com/badges/a26994fd-cadf-4bba-8532-783a6b1b1b0f/public_url'
   },
   {
@@ -168,9 +368,11 @@ const CERTIFICATES = [
     title: 'AWS Academy Graduate — Data Engineering',
     issuer: 'Amazon Web Services Training and Certification',
     year: 'Emitido 1 dic 2026',
+    yearEn: 'Issued Dec 1, 2026',
     category: 'ai-data',
     credId: 'AWS ACADEMY · DATA',
     desc: 'Ingesta, transformación, almacenamiento y canalización de datos en la nube con servicios gestionados de analítica y arquitectura de datos en AWS.',
+    descEn: 'Training badge in cloud data ingestion, transformation, storage, and analytics pipelines using AWS managed data engineering services.',
     url: 'https://www.credly.com/badges/08d517ea-b7dc-4f5a-b466-84086b0e5281/public_url'
   },
   {
@@ -178,9 +380,11 @@ const CERTIFICATES = [
     title: 'Introduction to Cybersecurity',
     issuer: 'Cisco Networking Academy',
     year: 'Emitido 4 ene 2025',
+    yearEn: 'Issued Jan 4, 2025',
     category: 'security',
     credId: 'CISCO · VERIFIED',
     desc: 'Fundamentos de ciberseguridad, amenazas y vulnerabilidades comunes, protección de datos, redes seguras y principios de defensa informática.',
+    descEn: 'Verified Cisco credential covering cybersecurity principles, threat landscapes, vulnerabilities, data protection, and network defense fundamentals.',
     url: 'https://www.credly.com/badges/b31718bc-9df7-48df-bb8c-98fc938d2e30/public_url'
   }
 ];
@@ -280,6 +484,8 @@ function initTelemetryHUD() {
 
 let currentDepthIdx = -1;
 let refreshDepthTheme = () => {};
+let refreshDepthLang = () => {};
+let activeCertFilter = 'all';
 
 function initDepthGallery() {
   const trackEl = document.getElementById('proyectos');
@@ -377,6 +583,16 @@ function initDepthGallery() {
     applyDepthMood(PROJECTS[idx]);
   };
 
+  refreshDepthLang = () => {
+    const idx = Math.max(0, currentDepthIdx);
+    const p = PROJECTS[idx];
+    document.getElementById('flank-title').textContent = (currentLang === 'en' && p.titleEn) ? p.titleEn : p.title;
+    document.getElementById('flank-desc').textContent = (currentLang === 'en' && p.descEn) ? p.descEn : p.desc;
+    document.querySelectorAll('.z-card__inspect-pill').forEach((el) => {
+      el.textContent = t('card_pill');
+    });
+  };
+
   function updateFlankingUI(idx, inTunnel) {
     if (idx === currentDepthIdx) return;
     currentDepthIdx = idx;
@@ -387,8 +603,10 @@ function initDepthGallery() {
     document.getElementById('flank-num').textContent = p.id;
     const totalEl = document.getElementById('flank-total');
     if (totalEl) totalEl.textContent = `/ ${String(PROJECTS.length).padStart(2, '0')}`;
-    scrambleText(document.getElementById('flank-title'), p.title);
-    document.getElementById('flank-desc').textContent = p.desc;
+    const pTitle = (currentLang === 'en' && p.titleEn) ? p.titleEn : p.title;
+    const pDesc = (currentLang === 'en' && p.descEn) ? p.descEn : p.desc;
+    scrambleText(document.getElementById('flank-title'), pTitle);
+    document.getElementById('flank-desc').textContent = pDesc;
 
     document.getElementById('sp-addr').textContent = p.addr;
     document.getElementById('sp-stack').textContent = p.stack;
@@ -500,8 +718,8 @@ function initDepthGallery() {
       fillEl.style.width = `${(rawProgress * 100).toFixed(1)}%`;
 
       const inTunnel = rect.top <= 10 && rect.bottom >= window.innerHeight - 10;
-      if (rawProgress <= 0.003) lockState.textContent = 'READY :: SCROLL PARA ENTRAR AL TÚNEL';
-      else if (rawProgress >= 0.995) lockState.textContent = 'UNLOCKED :: CONTINUANDO A 0x01b ↓';
+      if (rawProgress <= 0.003) lockState.textContent = t('depth_ready');
+      else if (rawProgress >= 0.995) lockState.textContent = t('depth_unlocked');
       else lockState.textContent = `LOCKED :: LAYER ${String(Math.round(smoothZ) + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`;
 
       const nearestIdx = Math.max(0, Math.min(PROJECTS.length - 1, Math.round(smoothZ)));
@@ -561,11 +779,11 @@ function openProjectModal(p) {
   const imgEl = document.getElementById('proj-modal-img');
   if (imgEl) {
     imgEl.src = p.image;
-    imgEl.alt = p.title;
+    imgEl.alt = (currentLang === 'en' && p.titleEn) ? p.titleEn : p.title;
   }
-  document.getElementById('proj-modal-title').textContent = p.title;
+  document.getElementById('proj-modal-title').textContent = (currentLang === 'en' && p.titleEn) ? p.titleEn : p.title;
   document.getElementById('proj-modal-meta').textContent = `${p.status} · ${p.year}`;
-  document.getElementById('proj-modal-desc').textContent = p.desc;
+  document.getElementById('proj-modal-desc').textContent = (currentLang === 'en' && p.descEn) ? p.descEn : p.desc;
   document.getElementById('proj-modal-tags').innerHTML = p.tags
     .map((t) => `<span class="tech-tag">${t}</span>`)
     .join('');
@@ -578,6 +796,7 @@ function openProjectModal(p) {
    ========================================================================== */
 
 function renderCertificates(filter = 'all') {
+  activeCertFilter = filter;
   const grid = document.getElementById('certs-grid');
   const list = filter === 'all'
     ? CERTIFICATES
@@ -586,6 +805,7 @@ function renderCertificates(filter = 'all') {
   grid.innerHTML = '';
 
   list.forEach((cert, i) => {
+    const yearStr = (currentLang === 'en' && cert.yearEn) ? cert.yearEn : cert.year;
     const card = document.createElement('article');
     card.className = 'cert-card reveal';
     card.style.setProperty('--delay', `${i * 70}ms`);
@@ -599,8 +819,8 @@ function renderCertificates(filter = 'all') {
         <p class="cert-card__issuer">${cert.issuer}</p>
       </div>
       <div class="cert-card__foot">
-        <span class="cert-year">${cert.year} · ${cert.credId}</span>
-        <button type="button" class="cert-open-btn">Ver módulo →</button>
+        <span class="cert-year">${yearStr} · ${cert.credId}</span>
+        <button type="button" class="cert-open-btn">${t('cert_open')}</button>
       </div>
     `;
     card.querySelector('.cert-open-btn').addEventListener('click', () => openCertModal(cert));
@@ -626,15 +846,16 @@ function initCertFilters() {
 }
 
 function openCertModal(cert) {
-  document.getElementById('cert-modal-addr').textContent = `${cert.addr} :: CREDENCIAL VERIFICADA`;
+  const yearStr = (currentLang === 'en' && cert.yearEn) ? cert.yearEn : cert.year;
+  document.getElementById('cert-modal-addr').textContent = `${cert.addr} :: VERIFIED CREDENTIAL`;
   document.getElementById('cert-modal-title').textContent = cert.title;
-  document.getElementById('cert-modal-issuer').textContent = `${cert.issuer} · ${cert.year}`;
-  document.getElementById('cert-modal-desc').textContent = cert.desc;
+  document.getElementById('cert-modal-issuer').textContent = `${cert.issuer} · ${yearStr}`;
+  document.getElementById('cert-modal-desc').textContent = (currentLang === 'en' && cert.descEn) ? cert.descEn : cert.desc;
   document.getElementById('cert-modal-id').textContent = cert.credId;
   const urlBtn = document.getElementById('cert-modal-url');
   if (cert.url) {
     urlBtn.href = cert.url;
-    urlBtn.textContent = 'Verificar Credencial en Credly ↗';
+    urlBtn.textContent = t('cert_verify');
     urlBtn.style.display = 'inline-flex';
   } else {
     urlBtn.style.display = 'none';
@@ -754,6 +975,11 @@ const COMMANDS = [
   { label: 'cat /var/log/syslog', hint: '0x03b_TRAYECTORIA', run: () => scrollToTarget(document.getElementById('trayectoria')) },
   { label: 'ssh contacto', hint: '0x04_SSH', run: () => scrollToTarget(document.getElementById('contacto')) },
   {
+    label: 'lang --toggle',
+    hint: 'ES / EN',
+    run: () => applyLanguage(currentLang === 'es' ? 'en' : 'es')
+  },
+  {
     label: 'theme --toggle',
     hint: 'VAGUE OSCURO / PAPEL',
     run: () => {
@@ -828,12 +1054,12 @@ function initModalsAndActions() {
     const email = copyBtn.dataset.email;
     try {
       await navigator.clipboard.writeText(email);
-      copyLabel.textContent = '✓ Correo copiado al portapapeles';
+      copyLabel.textContent = t('copy_ok');
     } catch {
       copyLabel.textContent = email;
     }
     setTimeout(() => {
-      copyLabel.textContent = `Copiar correo: ${email}`;
+      copyLabel.textContent = `${t('copy_prefix')}${email}`;
     }, 2200);
   });
 
@@ -852,18 +1078,18 @@ function initModalsAndActions() {
 
       statusEl.className = 'ssh-form__status';
       if (!name || !email || !message) {
-        statusEl.textContent = 'ERR :: COMPLETA TODOS LOS CAMPOS';
+        statusEl.textContent = t('cf_err_empty');
         statusEl.classList.add('is-err');
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        statusEl.textContent = 'ERR :: CORREO NO VÁLIDO';
+        statusEl.textContent = t('cf_err_email');
         statusEl.classList.add('is-err');
         return;
       }
 
       submitBtn.disabled = true;
-      statusEl.textContent = 'TX :: ENVIANDO PAQUETE...';
+      statusEl.textContent = t('cf_sending');
 
       try {
         const res = await fetch('https://formsubmit.co/ajax/becerraallan2005@gmail.com', {
@@ -882,16 +1108,72 @@ function initModalsAndActions() {
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         form.reset();
-        statusEl.textContent = 'OK :: MENSAJE ENVIADO (200)';
+        statusEl.textContent = t('cf_ok');
         statusEl.classList.add('is-ok');
       } catch {
-        statusEl.textContent = 'WARN :: SIN RED — USA COPIAR CORREO';
+        statusEl.textContent = t('cf_warn');
         statusEl.classList.add('is-err');
       } finally {
         submitBtn.disabled = false;
       }
     });
   }
+}
+
+/* ==========================================================================
+   LANGUAGE SWITCHER (ES / EN)
+   ========================================================================== */
+
+function applyLanguage(lang) {
+  currentLang = lang === 'en' ? 'en' : 'es';
+  localStorage.setItem('portfolio-lang', currentLang);
+  document.documentElement.lang = currentLang;
+  document.title = t('page_title');
+
+  const langLbl = document.getElementById('lang-label');
+  if (langLbl) langLbl.textContent = currentLang.toUpperCase();
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    el.innerHTML = t(el.dataset.i18nHtml);
+  });
+
+  document.querySelectorAll('[data-i18n-roll]').forEach((el) => {
+    const val = t(el.dataset.i18nRoll);
+    el.textContent = val;
+    el.dataset.text = val;
+  });
+
+  // Update form placeholders & copy email label
+  const nIn = document.getElementById('cf-name');
+  const eIn = document.getElementById('cf-email');
+  const mIn = document.getElementById('cf-message');
+  if (nIn) nIn.placeholder = t('cf_name_ph');
+  if (eIn) eIn.placeholder = t('cf_email_ph');
+  if (mIn) mIn.placeholder = t('cf_msg_ph');
+
+  const copyBtn = document.getElementById('copy-email');
+  const copyLbl = document.getElementById('copy-email-label');
+  if (copyBtn && copyLbl) {
+    copyLbl.textContent = `${t('copy_prefix')}${copyBtn.dataset.email}`;
+  }
+
+  refreshDepthLang();
+  renderCertificates(activeCertFilter);
+  document.querySelectorAll('#certs-grid .cert-card').forEach((c) => c.classList.add('is-visible'));
+}
+
+function initLanguageSwitcher() {
+  const btn = document.getElementById('lang-toggle');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      applyLanguage(currentLang === 'es' ? 'en' : 'es');
+    });
+  }
+  applyLanguage(currentLang);
 }
 
 /* ==========================================================================
@@ -958,13 +1240,13 @@ function initHeroPolish() {
     });
   }
 
-  // Fast hex scramble on /PROC/ALLAN_PROFILE rows
+  // Fast hex scramble on /PROC/ALLAN_PROFILE rows (respects live ES/EN language switch!)
   const GLYPHS = '0123456789ABCDEF_X';
   document.querySelectorAll('.spec-row--link dt').forEach((dt) => {
-    const original = dt.textContent;
     let timer = null;
     dt.closest('.spec-row--link').addEventListener('pointerenter', () => {
       clearInterval(timer);
+      const original = dt.dataset.i18n ? t(dt.dataset.i18n) : dt.textContent;
       let step = 0;
       const total = 10;
       timer = setInterval(() => {
@@ -1031,4 +1313,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroPolish();
   initBorderSpotlight();
   initGlobalProgressBus();
+  initLanguageSwitcher();
 });
