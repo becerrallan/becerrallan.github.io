@@ -1,8 +1,8 @@
 /* ==========================================================================
-   SWARM CURSOR — PRODUCTION WebGL2 MODULE
-   - Empty space: fluid 3D particle swarm follows cursor naturally
-   - Over containers/buttons/cards: hugs the exact outer perimeter while
-     masking out the interior in the fragment shader so text stays 100% crisp
+   SWARM CURSOR — MÓDULO DE PARTÍCULAS 3D EN WEBGL2
+   - En espacio libre: fluido euleriano con partículas 3D siguiendo al cursor.
+   - Sobre botones y tarjetas acotadas: rodea el perímetro externo y enmascara
+     el interior en el fragment shader (SDF) para preservar la legibilidad del texto.
    ========================================================================== */
 
 (() => {
@@ -16,7 +16,7 @@
     return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
   }
 
-  // Strictly real bounded interactive buttons, pills, and cards (no invisible/fullscreen wrappers)
+  // Solo elementos acotados visibles para evitar recortes rectangulares sobre contenedores sin borde
   const TARGET_SELECTOR = [
     'a.btn',
     'button.btn',
@@ -28,6 +28,7 @@
     '.cert-card',
     '.bento-card',
     '.ssh-card',
+    '.depth-dock',
     '.z-card.is-focal'
   ].join(', ');
 
@@ -195,7 +196,7 @@
           float mask = 1.0 - smoothstep(-edge, edge, d);
           if (mask < 0.005) discard;
 
-          // Soft organic falloff near container perimeter so particles never look razor-sliced
+          // Atenuación orgánica junto al perímetro del contenedor para evitar bordes abruptos
           if (uBoxMask > 0.01) {
             float bd = sdRoundBox(vWorld - uBox.xy, uBox.zw, uBoxR);
             float outside = smoothstep(-6.0, 10.0, bd);
@@ -535,7 +536,7 @@
             const gather = 12 * (1 - 0.52 * this.tail);
             ax += dx * gather;
             ay += dy * gather;
-            // Gentle hollow center right under the pointer tip so text stays ultra readable
+            // Repulsión suave en el centro del cursor para mantener legible el texto debajo
             if (d < 18) {
               const pushOut = (1 - d / 18) * 420;
               ax -= (dx / d) * pushOut;

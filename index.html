@@ -11,7 +11,7 @@
   <!-- Favicon [A][B] -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
-  <!-- Open Graph / WhatsApp / LinkedIn / Discord Preview -->
+  <!-- Metadatos Open Graph para vistas previas en redes sociales -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://becerrallan.github.io/portafolio-personal/" />
   <meta property="og:title" content="Allan Becerra — Ingeniería en Ciencias de la Computación" />
@@ -19,7 +19,7 @@
   <meta property="og:image" content="https://becerrallan.github.io/portafolio-personal/assets/og-cover.jpg" />
   <meta property="og:locale" content="es_EC" />
 
-  <!-- Twitter / X Card -->
+  <!-- Tarjeta Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Allan Becerra — Ingeniería en Ciencias de la Computación" />
   <meta name="twitter:description" content="Backend, AWS Cloud &amp; Ciberseguridad · Portafolio de proyectos y credenciales verificadas." />
@@ -30,10 +30,10 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261216c" />
+  <link rel="stylesheet" href="styles.css?v=20261216d" />
 </head>
 <body>
-  <!-- Boot Preloader Curtain (~0.7s) -->
+  <!-- Cortina de precarga estilo arranque (~0.7 s) -->
   <div class="boot-curtain" id="boot-curtain" aria-hidden="true">
     <div class="boot-curtain__top">
       <span>BOOT // ALLAN_OS 6.12</span>
@@ -49,18 +49,18 @@
     </div>
   </div>
 
-  <!-- Global 1.5px Scroll Progress Bus under Top Telemetry Strip -->
+  <!-- Barra global de progreso de lectura (1.5px) bajo la franja de telemetría -->
   <div class="global-progress-bus" aria-hidden="true">
     <div class="global-progress-bus__fill" id="global-progress-fill"></div>
   </div>
 
-  <!-- Subtle architectural guide rails & matte grain -->
+  <!-- Guías arquitectónicas sutiles y textura mate -->
   <div class="bg-rails" aria-hidden="true"></div>
   <div class="bg-grain" aria-hidden="true"></div>
 
-  <!-- ================= HEADER (Telemetry HUD + Pill Nav) ================= -->
+  <!-- ================= CABECERA (Telemetría HUD + Navegación en cápsula) ================= -->
   <header class="site-header" id="top">
-    <!-- Top Linux Telemetry Strip -->
+    <!-- Franja superior de telemetría Linux -->
     <div class="hud-strip" role="status" aria-label="Telemetría del sistema">
       <div class="hud-strip__inner">
         <div class="hud-group">
@@ -93,16 +93,16 @@
       </div>
     </div>
 
-    <!-- Main 3-Zone Header Bar -->
+    <!-- Barra principal de 3 zonas -->
     <div class="header-bar">
-      <!-- Left: Geometric Monogram -->
+      <!-- Izquierda: Monograma geométrico -->
       <a href="#inicio" class="brand-monogram" aria-label="Inicio">
         <span class="mono-circle">A</span>
         <span class="mono-pill">B</span>
         <span class="brand-path">/home/allan</span>
       </a>
 
-      <!-- Center: Floating Pill Nav + Command Palette Trigger -->
+      <!-- Centro: Navegación flotante y disparador de paleta de comandos -->
       <div class="nav-cluster">
         <nav class="nav-pill" aria-label="Navegación principal">
           <a href="#inicio" class="nav-link is-active" data-section="inicio">
@@ -127,7 +127,7 @@
         </button>
       </div>
 
-      <!-- Right: Language Switch, System Log + Theme Toggle -->
+      <!-- Derecha: Selector de idioma, registro dmesg y cambio de tema -->
       <div class="header-actions">
         <button class="icon-btn lang-btn" id="lang-toggle" type="button" title="Cambiar idioma (ES / EN)" aria-label="Cambiar idioma">
           <span id="lang-label">ES</span>
@@ -166,18 +166,18 @@
   </header>
 
   <main>
-    <!-- ================= 0x00 HERO / SWISS HARDWARE DATASHEET ================= -->
+    <!-- ================= 0x00 PORTADA / FICHA TÉCNICA ================= -->
     <section class="hero section-observed" id="inicio" data-bank="0x00_BOOT">
       <div class="container">
         <div class="hero-frame reveal is-visible">
-          <!-- Top Datasheet Index Row -->
+          <!-- Encabezado superior de ficha técnica -->
           <div class="hero-meta-bar">
             <span>SPEC // 0x00_PROFILE</span>
             <span data-i18n="hero_meta_degree">UEES · ING. EN CIENCIAS DE LA COMPUTACIÓN</span>
             <span id="hero-clock">SYS::2026</span>
           </div>
 
-          <!-- Editorial Display Headline -->
+          <!-- Titular editorial principal -->
           <div class="hero-headline-block">
             <p class="hero-index-tag" data-i18n="hero_kicker">5TO SEMESTRE · BACKEND · AWS CLOUD · CIBERSEGURIDAD</p>
             <h1 class="hero__title">
@@ -186,7 +186,7 @@
             </h1>
           </div>
 
-          <!-- Lower Split Ledger (Statement + Authentic Linux Spec Table) -->
+          <!-- Bloque inferior dividido (resumen y tabla de especificaciones) -->
           <div class="hero-ledger">
             <div class="hero-ledger__left">
               <p class="hero__subtitle" data-i18n-html="hero_bio">
@@ -249,60 +249,60 @@
       </div>
     </section>
 
-    <!-- ================= 0x01 ATMOSPHERIC DEPTH GALLERY (SCROLL-LOCKED Z-TUNNEL) ================= -->
+    <!-- ================= 0x01 TÚNEL 3D PRO (GALERÍA EN PROFUNDIDAD Z CON SNAP) ================= -->
     <section class="depth-track section-observed" id="proyectos" data-bank="0x01_PROJECTS" aria-label="Galería de profundidad 3D de proyectos">
       <div class="depth-viewport" id="depth-viewport">
         <div class="atmo-glow" id="atmo-glow" aria-hidden="true"></div>
         <canvas id="depth-canvas" aria-hidden="true"></canvas>
-        <div class="stage-hairlines" aria-hidden="true"></div>
+        <div class="stage-grid-bg" aria-hidden="true"></div>
 
-        <!-- Left Flanking Metadata -->
-        <aside class="flank-left">
-          <div class="flank-kicker">0x01 // DEPTH_TUNNEL</div>
-          <div class="flank-index">
-            <span class="flank-index__num" id="flank-num">01</span>
-            <span class="flank-index__total" id="flank-total">/ 06</span>
-          </div>
-          <div class="flank-swatch" id="flank-swatch"></div>
-          <h2 class="flank-title" id="flank-title">Home Staging DB System</h2>
-          <p class="flank-desc" id="flank-desc">
-            Sistema de gestión en Java 21 + JavaFX y PostgreSQL 17 para una empresa de home staging.
-          </p>
-          <nav class="depth-nav" id="depth-nav" aria-label="Saltar a proyecto"></nav>
-        </aside>
+        <!-- Barra superior de telemetría -->
+        <div class="depth-top-hud">
+          <span>0x01 // DEPTH_TUNNEL_V2</span>
+          <span class="depth-top-hud__node">
+            NODE :: <strong id="flank-num">01 / 06</strong> · <strong id="sp-addr">0x01A0</strong>
+          </span>
+          <span id="lock-state">READY :: SCROLL PARA ENTRAR AL TÚNEL</span>
+        </div>
 
-        <!-- Center 3D Z-Axis Tunnel -->
+        <!-- Escenario 3D central en eje Z -->
         <div class="z-stage">
           <div class="z-world" id="z-world"></div>
         </div>
 
-        <!-- Right Flanking Linux Technical Telemetry -->
-        <aside class="flank-right">
-          <div class="spec-block">
-            <div class="spec-line"><span>ADDR</span><span id="sp-addr">0x01A0</span></div>
-            <div class="spec-line"><span>STACK</span><span id="sp-stack">Java · PostgreSQL</span></div>
-            <div class="spec-line"><span>LAYER</span><span id="sp-layer">BACKEND / DATABASE</span></div>
-            <div class="spec-line"><span>STATUS</span><span id="sp-status">UEES FINAL</span></div>
-            <div class="spec-line"><span>YEAR</span><span id="sp-year">2026</span></div>
+        <!-- Panel inferior flotante con ficha y controles -->
+        <div class="depth-dock" id="depth-dock">
+          <div class="depth-dock__info">
+            <div class="depth-dock__kicker">
+              <span id="sp-layer">BACKEND / DATABASE</span>
+              <span>·</span>
+              <span id="sp-status">2026-1 · BASES DE DATOS 1</span>
+              <span>·</span>
+              <span id="sp-year">2026</span>
+            </div>
+            <h2 class="depth-dock__title" id="flank-title">Home Staging DB System</h2>
+            <p class="depth-dock__desc" id="flank-desc">
+              Sistema de gestión en Java 21 + JavaFX y PostgreSQL 17 para una empresa de home staging.
+            </p>
           </div>
-          <div class="flank-actions">
-            <button type="button" class="act-btn act-btn--primary" id="btn-inspect" data-i18n="proj_inspect">Inspeccionar Proyecto ↗</button>
-            <a href="https://github.com/becerrallan" id="sp-repo" target="_blank" rel="noreferrer" class="act-btn act-btn--ghost" data-i18n="proj_code">Ver Código (GitHub)</a>
-          </div>
-        </aside>
 
-        <!-- Bottom Depth Progress Telemetry -->
-        <div class="depth-footer">
-          <span id="lock-state">READY :: SCROLL PARA ENTRAR AL TÚNEL</span>
-          <div class="depth-progress-rail">
+          <div class="depth-dock__controls">
+            <nav class="depth-jump-rail" id="depth-nav" aria-label="Saltar a proyecto"></nav>
+            <div class="depth-dock__actions">
+              <button type="button" class="act-btn act-btn--primary" id="btn-inspect" data-i18n="proj_inspect">Inspeccionar Proyecto ↗</button>
+              <a href="https://github.com/becerrallan" id="sp-repo" target="_blank" rel="noreferrer" class="act-btn act-btn--ghost" data-i18n="proj_code">Ver Código (GitHub)</a>
+              <span class="depth-stack-chip" id="sp-stack">Java · PostgreSQL</span>
+            </div>
+          </div>
+
+          <div class="depth-dock__rail" aria-hidden="true">
             <div class="depth-progress-fill" id="depth-fill"></div>
           </div>
-          <span class="depth-footer__hint" data-i18n="depth_hint">CLICK EN TARJETA PARA DETALLE</span>
         </div>
       </div>
     </section>
 
-    <!-- ================= 0x01b REPOSITORY ARCHIVE INDEX (ls ~/repos) ================= -->
+    <!-- ================= 0x01b ÍNDICE DE REPOSITORIOS ADICIONALES (ls ~/repos) ================= -->
     <section class="section section--compact repo-archive" id="archivo-repos" aria-label="Otros repositorios en GitHub">
       <div class="container">
         <div class="repo-archive__head reveal">
@@ -320,7 +320,7 @@
             <span class="repo-row__addr">0x07</span>
             <div class="repo-row__main">
               <strong class="repo-row__name">Android SQLite Manager</strong>
-              <span class="repo-row__desc" data-i18n="repo_07_desc">App Android nativa en Java &amp; Kotlin con persistencia local SQLite (Contract/DbHelper) y renderizado dinámico de tablas.</span>
+              <span class="repo-row__desc" data-i18n="repo_07_desc">2026-2 · Lenguajes de Programación — App Android nativa en Java &amp; Kotlin con persistencia SQLite (Contract/DbHelper) y tablas dinámicas.</span>
             </div>
             <div class="repo-row__tags">
               <span>Java</span><span>Kotlin</span><span>Android</span><span>SQLite</span>
@@ -332,7 +332,7 @@
             <span class="repo-row__addr">0x08</span>
             <div class="repo-row__main">
               <strong class="repo-row__name">RPG Logic Engine (Prolog)</strong>
-              <span class="repo-row__desc" data-i18n="repo_08_desc">Motor de programación lógica declarativa que modela personajes, misiones, inventarios y reglas de inferencia.</span>
+              <span class="repo-row__desc" data-i18n="repo_08_desc">2026-2 · Lenguajes de Programación — Motor de programación lógica declarativa que modela personajes, misiones, inventarios y reglas de inferencia.</span>
             </div>
             <div class="repo-row__tags">
               <span>Prolog</span><span>Logic</span><span>CS</span>
@@ -344,7 +344,7 @@
             <span class="repo-row__addr">0x09</span>
             <div class="repo-row__main">
               <strong class="repo-row__name" data-i18n="repo_09_name">Portafolio Linux / Vague</strong>
-              <span class="repo-row__desc" data-i18n="repo_09_desc">Este sitio: túnel 3D en profundidad Z, Swarm Cursor WebGL2 con máscara SDF y despliegue automático en GitHub Pages.</span>
+              <span class="repo-row__desc" data-i18n="repo_09_desc">Este sitio: túnel 3D en profundidad Z con snap por proyecto, Swarm Cursor WebGL2 con máscara SDF y despliegue en GitHub Pages.</span>
             </div>
             <div class="repo-row__tags">
               <span>WebGL2</span><span>JavaScript</span><span>CSS 3D</span>
@@ -355,7 +355,7 @@
       </div>
     </section>
 
-    <!-- ================= 0x02 CERTIFICATES (MEMORY MODULES + SCROLL REVEAL) ================= -->
+    <!-- ================= 0x02 CERTIFICADOS (MÓDULOS DE MEMORIA VERIFICADOS) ================= -->
     <section class="section section-observed" id="certificados" data-bank="0x02_CERTS">
       <div class="container">
         <div class="section-head reveal">
@@ -372,12 +372,12 @@
         </div>
 
         <div class="certs-grid" id="certs-grid">
-          <!-- Populated by script.js with staggered scroll reveal -->
+          <!-- Generado dinámicamente por script.js con revelado escalonado -->
         </div>
       </div>
     </section>
 
-    <!-- ================= 0x03 STACK & ARCHITECTURE (BENTO MEMORY BANKS) ================= -->
+    <!-- ================= 0x03 STACK Y ARQUITECTURA (BANCOS BENTO) ================= -->
     <section class="section section-observed" id="stack" data-bank="0x03_STACK">
       <div class="container">
         <div class="section-head reveal">
@@ -461,7 +461,7 @@
       </div>
     </section>
 
-    <!-- ================= 0x03b TIMELINE / SYSLOG (FORMACIÓN & LOGROS) ================= -->
+    <!-- ================= 0x03b TRAYECTORIA / SYSLOG (FORMACIÓN Y LOGROS) ================= -->
     <section class="section section--compact section-observed" id="trayectoria" data-bank="0x03b_SYSLOG" aria-label="Trayectoria y logros">
       <div class="container">
         <div class="section-head reveal">
@@ -526,7 +526,7 @@
       </div>
     </section>
 
-    <!-- ================= 0x04 CONTACT / SSH TERMINAL ================= -->
+    <!-- ================= 0x04 CONTACTO / TERMINAL SSH ================= -->
     <section class="section section--last section-observed" id="contacto" data-bank="0x04_SSH">
       <div class="container">
         <div class="ssh-card reveal">
@@ -592,7 +592,7 @@
     </div>
   </footer>
 
-  <!-- ================= MODALS: Command Palette (Ctrl+K), dmesg, Certificate Detail ================= -->
+  <!-- ================= MODALES: Paleta de Comandos (Ctrl+K), dmesg y Detalles ================= -->
   <div class="modal-backdrop" id="cmd-modal" hidden>
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="cmd-title">
       <div class="modal-head">
@@ -604,7 +604,7 @@
         <input type="text" id="cmd-input" class="cmd-input" placeholder="Escribe un comando o sección (ej. proyectos, certificados, tema)..." autocomplete="off" />
       </div>
       <ul class="cmd-list" id="cmd-list">
-        <!-- Populated by script.js -->
+        <!-- Generado dinámicamente por script.js -->
       </ul>
     </div>
   </div>
@@ -674,7 +674,7 @@
     </div>
   </div>
 
-  <!-- CV Preview Modal -->
+  <!-- Modal de vista previa de CV -->
   <div class="modal-backdrop" id="cv-modal" hidden>
     <div class="modal-panel modal-panel--cv" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
       <div class="modal-head">
@@ -689,7 +689,7 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261216c"></script>
-  <script src="swarm-cursor.js?v=20261216c"></script>
+  <script src="script.js?v=20261216d"></script>
+  <script src="swarm-cursor.js?v=20261216d"></script>
 </body>
 </html>
