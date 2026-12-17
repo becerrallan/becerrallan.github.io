@@ -835,8 +835,8 @@ button {
 
 .z-card {
   position: absolute;
-  width: min(510px, 47vw);
-  aspect-ratio: 16 / 9.8;
+  width: min(520px, 47vw);
+  aspect-ratio: 16 / 10.6;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-strong);
   background: #141416;
@@ -891,6 +891,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   display: block;
   transition: transform 0.55s var(--ease-out);
 }

@@ -42,7 +42,7 @@ const I18N = {
     repo_07_desc: 'App Android nativa en Java & Kotlin con persistencia local SQLite (Contract/DbHelper) y renderizado dinámico de tablas.',
     repo_08_desc: 'Motor de programación lógica declarativa que modela personajes, misiones, inventarios y reglas de inferencia.',
     repo_09_name: 'Portafolio Linux / Vague',
-    repo_09_desc: 'Este sitio: túnel 3D en profundidad Z con Lenis, Swarm Cursor WebGL2 con máscara SDF y despliegue automático en GitHub Pages.',
+    repo_09_desc: 'Este sitio: túnel 3D en profundidad Z, Swarm Cursor WebGL2 con máscara SDF y despliegue automático en GitHub Pages.',
     certs_kicker: '0x02 // LSMOD :: CERTIFICADOS VERIFICADOS',
     certs_title: 'Módulos & Credenciales',
     filter_all: 'Todos',
@@ -131,7 +131,7 @@ const I18N = {
     repo_07_desc: 'Native Android app in Java & Kotlin with local SQLite persistence (Contract/DbHelper) and dynamic table rendering.',
     repo_08_desc: 'Declarative logic programming engine in Prolog modeling characters, quests, inventories, and inference rules.',
     repo_09_name: 'Linux / Vague Portfolio',
-    repo_09_desc: 'This site: Lenis Z-axis 3D depth tunnel, WebGL2 SDF Swarm Cursor, and automated deployment on GitHub Pages.',
+    repo_09_desc: 'This site: Z-axis 3D depth tunnel, WebGL2 SDF Swarm Cursor, and automated deployment on GitHub Pages.',
     certs_kicker: '0x02 // LSMOD :: VERIFIED CERTIFICATES',
     certs_title: 'Modules & Credentials',
     filter_all: 'All',
@@ -210,7 +210,7 @@ const PROJECTS = [
     moodB: 'rgba(168, 196, 217, 0.06)',
     offsetX: -18,
     offsetY: -8,
-    image: 'assets/projects/01-homestaging.jpg',
+    image: 'assets/projects/01-homestaging.png',
     repo: 'https://github.com/becerrallan/ProyectoBaseDeDatos'
   },
   {
@@ -233,7 +233,7 @@ const PROJECTS = [
     moodB: 'rgba(139, 169, 193, 0.06)',
     offsetX: 22,
     offsetY: 10,
-    image: 'assets/projects/02-whatsapp-ai.jpg',
+    image: 'assets/projects/02-luca-ai.png',
     repo: 'https://github.com/becerrallan'
   },
   {
@@ -277,7 +277,7 @@ const PROJECTS = [
     moodB: 'rgba(139, 169, 193, 0.06)',
     offsetX: 20,
     offsetY: -10,
-    image: 'assets/projects/04-laravel-auth.jpg',
+    image: 'assets/projects/04-laravel-auth.png',
     repo: 'https://github.com/becerrallan/Ejemploseg'
   },
   {
@@ -321,7 +321,7 @@ const PROJECTS = [
     moodB: 'rgba(139, 169, 193, 0.06)',
     offsetX: 16,
     offsetY: -6,
-    image: 'assets/projects/06-ecos-del-umbral.jpg',
+    image: 'assets/projects/06-ecos-del-umbral.jpg?v=2',
     repo: 'https://github.com/becerrallan/EntreDosMundos'
   }
 ];
