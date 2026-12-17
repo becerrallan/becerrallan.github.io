@@ -2,7 +2,7 @@
 
 Materia: Portafolio Académico de Carrera (Ingeniería en Ciencias de la Computación — UEES) | Periodo: 2026-2 | Estado: En desarrollo activo
 
-> **Sitio web en vivo (GitHub Pages):** [https://becerrallan.github.io](https://becerrallan.github.io) *(despliegue actual de respaldo: [https://becerrallan.github.io/portafolio-personal/](https://becerrallan.github.io/portafolio-personal/))*
+> **Sitio web en vivo (GitHub Pages):** [https://becerrallan.github.io](https://becerrallan.github.io)
 
 ---
 
@@ -35,12 +35,12 @@ Cada proyecto vive en su propio repositorio independiente. Este repositorio cent
 
 ## Funcionalidad
 
-- [x] Diseño arquitectónico Linux / Vague Dark & Light con telemetría HUD en tiempo real y paleta de comandos `Ctrl+K` ([Commit `81e9e51`](https://github.com/becerrallan/portafolio-personal/commit/81e9e51))
-- [x] Túnel 3D interactivo *scroll-locked* con ajuste exacto por proyecto (*snap* sin desenfoque intermedio), capturas reales y modal de inspección ([Commit `8a0092b`](https://github.com/becerrallan/portafolio-personal/commit/8a0092b))
-- [x] Cursor de partículas 3D en WebGL2 (*Swarm Cursor*) con enmascaramiento SDF alrededor de tarjetas y botones ([Commit `4aeb300`](https://github.com/becerrallan/portafolio-personal/commit/4aeb300))
-- [x] Módulo de certificaciones oficiales AWS y Cisco con filtros por categoría y verificación directa en Credly ([Commit `973144e`](https://github.com/becerrallan/portafolio-personal/commit/973144e))
-- [x] Visor interactivo de CV en PDF, línea de tiempo académica (`SYSLOG`), formulario de contacto directo (FormSubmit AJAX) y cambio de idioma en vivo `ES / EN` ([Commit `cc79459`](https://github.com/becerrallan/portafolio-personal/commit/cc79459))
-- [x] Organización académica por carpetas `Periodo - Nombre de la Materia` con índices vinculados a cada repositorio independiente
+- [x] Diseño arquitectónico Linux / Vague Dark & Light con telemetría HUD en tiempo real y paleta de comandos `Ctrl+K` ([Commit `81e9e51`](https://github.com/becerrallan/becerrallan.github.io/commit/81e9e51))
+- [x] Túnel 3D interactivo *scroll-locked* con ajuste exacto por proyecto (*snap* sin desenfoque intermedio), capturas reales y modal de inspección ([Commit `8a0092b`](https://github.com/becerrallan/becerrallan.github.io/commit/8a0092b))
+- [x] Cursor de partículas 3D en WebGL2 (*Swarm Cursor*) con enmascaramiento SDF alrededor de tarjetas y botones ([Commit `4aeb300`](https://github.com/becerrallan/becerrallan.github.io/commit/4aeb300))
+- [x] Módulo de certificaciones oficiales AWS y Cisco con filtros por categoría y verificación directa en Credly ([Commit `973144e`](https://github.com/becerrallan/becerrallan.github.io/commit/973144e))
+- [x] Visor interactivo de CV en PDF, línea de tiempo académica (`SYSLOG`), formulario de contacto directo (FormSubmit AJAX) y cambio de idioma en vivo `ES / EN` ([Commit `cc79459`](https://github.com/becerrallan/becerrallan.github.io/commit/cc79459))
+- [x] Organización académica por carpetas `Periodo - Nombre de la Materia` con índices vinculados a cada repositorio independiente ([PR #1](https://github.com/becerrallan/becerrallan.github.io/pull/1))
 
 ---
 
@@ -70,8 +70,8 @@ python -m http.server 5173
 
 | Indicador | Valor |
 |---|---|
-| Commits totales | 18+ |
-| Issues/PRs fusionados | En integración (rama de entrega `feat/guia-portafolio-uees`) |
+| Commits totales | 20 |
+| Issues/PRs fusionados | 1 ([PR #1](https://github.com/becerrallan/becerrallan.github.io/pull/1) — `guia-portafolio-uees` → `main`) |
 | Cobertura de pruebas | N/A (sitio estático verificado con pruebas visuales desktop/móvil y `node --check`) |
 | Última actualización | 2026-12-17 |
 
