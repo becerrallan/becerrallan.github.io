@@ -1,6 +1,6 @@
 /* ==========================================================================
-   PORTFOLIO DATA & INTERACTIONS
-   Edit PROJECTS and CERTIFICATES below to plug in your real engineering work!
+   DATOS DEL PORTAFOLIO E INTERACCIONES PRINCIPALES
+   Idioma oficial de comentarios: Español (según guía técnica del portafolio).
    ========================================================================== */
 
 let currentLang = localStorage.getItem('portfolio-lang') === 'en' ? 'en' : 'es';
@@ -39,10 +39,10 @@ const I18N = {
     repo_kicker: '0x01b // LS ~/REPOS :: ARCHIVO ADICIONAL',
     repo_title: 'Otros Proyectos en GitHub',
     repo_all: 'VER TODOS EN GITHUB ↗',
-    repo_07_desc: 'App Android nativa en Java & Kotlin con persistencia local SQLite (Contract/DbHelper) y renderizado dinámico de tablas.',
-    repo_08_desc: 'Motor de programación lógica declarativa que modela personajes, misiones, inventarios y reglas de inferencia.',
+    repo_07_desc: '2026-2 · Lenguajes de Programación — App Android nativa en Java & Kotlin con persistencia SQLite (Contract/DbHelper) y tablas dinámicas.',
+    repo_08_desc: '2026-2 · Lenguajes de Programación — Motor de programación lógica declarativa que modela personajes, misiones, inventarios y reglas de inferencia.',
     repo_09_name: 'Portafolio Linux / Vague',
-    repo_09_desc: 'Este sitio: túnel 3D en profundidad Z, Swarm Cursor WebGL2 con máscara SDF y despliegue automático en GitHub Pages.',
+    repo_09_desc: 'Este sitio: túnel 3D en profundidad Z con snap por proyecto, Swarm Cursor WebGL2 con máscara SDF y despliegue en GitHub Pages.',
     certs_kicker: '0x02 // LSMOD :: CERTIFICADOS VERIFICADOS',
     certs_title: 'Módulos & Credenciales',
     filter_all: 'Todos',
@@ -128,10 +128,10 @@ const I18N = {
     repo_kicker: '0x01b // LS ~/REPOS :: MORE REPOSITORIES',
     repo_title: 'More Projects on GitHub',
     repo_all: 'VIEW ALL ON GITHUB ↗',
-    repo_07_desc: 'Native Android app in Java & Kotlin with local SQLite persistence (Contract/DbHelper) and dynamic table rendering.',
-    repo_08_desc: 'Declarative logic programming engine in Prolog modeling characters, quests, inventories, and inference rules.',
+    repo_07_desc: '2026-2 · Programming Languages — Native Android app in Java & Kotlin with local SQLite persistence (Contract/DbHelper) and dynamic table rendering.',
+    repo_08_desc: '2026-2 · Programming Languages — Declarative logic programming engine in Prolog modeling characters, quests, inventories, and inference rules.',
     repo_09_name: 'Linux / Vague Portfolio',
-    repo_09_desc: 'This site: Z-axis 3D depth tunnel, WebGL2 SDF Swarm Cursor, and automated deployment on GitHub Pages.',
+    repo_09_desc: 'This site: snap-locked Z-axis 3D depth tunnel, WebGL2 SDF Swarm Cursor, and GitHub Pages deployment.',
     certs_kicker: '0x02 // LSMOD :: VERIFIED CERTIFICATES',
     certs_title: 'Modules & Credentials',
     filter_all: 'All',
@@ -186,6 +186,11 @@ const I18N = {
   }
 };
 
+/**
+ * Obtiene la cadena traducida correspondiente a una clave del diccionario I18N.
+ * @param {string} key - Identificador de la cadena en `I18N`.
+ * @returns {string} Texto localizado o la clave original si no existe traducción.
+ */
 function t(key) {
   return (I18N[currentLang] && I18N[currentLang][key]) || I18N.es[key] || key;
 }
@@ -200,7 +205,7 @@ const PROJECTS = [
     stack: 'Java · PostgreSQL',
     tags: ['Java 21', 'PostgreSQL 17', 'PL/pgSQL', 'JavaFX', 'Maven'],
     layer: 'BACKEND / DATABASE',
-    status: 'UEES FINAL',
+    status: '2026-1 · BASES DE DATOS 1',
     year: '2026',
     accentDark: '#8ba9c1',
     accentLight: '#4e6f8a',
@@ -216,14 +221,14 @@ const PROJECTS = [
   {
     id: '02',
     addr: '0x02B4',
-    title: 'Asistente Financiero con IA',
-    titleEn: 'AI Finance Assistant (WhatsApp)',
-    desc: 'Chatbot desarrollado en Python para WhatsApp durante el Hackathon de Agentes de IA. Gestiona finanzas personales, registra ingresos y egresos y asigna presupuestos personalizados.',
-    descEn: 'Python-powered WhatsApp chatbot built during the AI Agents Hackathon. Tracks personal finances, logs income/expenses, and monitors custom monthly budgets in real time.',
+    title: 'Luca — Asistente Financiero IA',
+    titleEn: 'Luca — AI Finance Assistant',
+    desc: 'Asistente financiero conversacional en Python (FastAPI + WhatsApp + Webapp) desarrollado en el Hackathon de Agentes de IA. Registra ingresos y egresos, proyecta flujo neto y monitorea presupuestos.',
+    descEn: 'Conversational AI finance assistant built with Python (FastAPI, WhatsApp & Webapp) during the AI Agents Hackathon. Logs income/expenses, tracks net cashflow, and monitors custom budgets in real time.',
     stack: 'Python · AI Agents',
     tags: ['Python', 'Agentes de IA', 'WhatsApp Bot', 'APIs', 'Automatización'],
     layer: 'AI / BACKEND',
-    status: 'HACKATHON IA',
+    status: 'HACKATHON IA · EXTRACURRICULAR',
     year: '2026',
     accentDark: '#7fb4ca',
     accentLight: '#3f7288',
@@ -245,7 +250,7 @@ const PROJECTS = [
     stack: 'Data · Sustainability',
     tags: ['Procesamiento de Datos', 'SpaceHACK ASU', 'Supply Chain', 'Innovación'],
     layer: 'DATA / HACKATHON',
-    status: 'SPACEHACK ASU',
+    status: 'SPACEHACK ASU · EXTRACURRICULAR',
     year: '2026',
     accentDark: '#8ea89b',
     accentLight: '#547364',
@@ -267,7 +272,7 @@ const PROJECTS = [
     stack: 'Laravel · PHP',
     tags: ['Laravel', 'PHP', 'Blade', 'Middleware Auth', 'SQL', 'Vite'],
     layer: 'WEB / SECURITY',
-    status: 'BACKEND WEB',
+    status: '2026-2 · LENGUAJES DE PROG.',
     year: '2026',
     accentDark: '#a8c4d9',
     accentLight: '#3e607a',
@@ -289,7 +294,7 @@ const PROJECTS = [
     stack: 'C# · Unity',
     tags: ['C#', 'Unity 2D', 'POO', 'Tilemaps', 'Animaciones'],
     layer: 'GAME DEV / C#',
-    status: 'COMPLETED',
+    status: '2026-2 · LENGUAJES DE PROG.',
     year: '2026',
     accentDark: '#98b3c9',
     accentLight: '#4a6b84',
@@ -311,7 +316,7 @@ const PROJECTS = [
     stack: 'Unity 6 · C# · HLSL',
     tags: ['Unity 6 (URP 2D)', 'C#', 'ShaderLab', 'HLSL', 'Game Architecture'],
     layer: 'GAME DEV / SHADERS',
-    status: 'UNITY 6',
+    status: '2026-2 · LENGUAJES DE PROG.',
     year: '2026',
     accentDark: '#a8c4d9',
     accentLight: '#3e607a',
@@ -390,9 +395,14 @@ const CERTIFICATES = [
 ];
 
 /* ==========================================================================
-   NATIVE SMOOTH ANCHOR NAVIGATION (NO WHEEL HIJACKING)
+   NAVEGACIÓN SUAVE POR ANCLAS NATIVA (SIN INTERCEPTAR LA RUEDA DEL MOUSE)
+   Se evita Lenis para preservar el comportamiento nativo de position: sticky
+   con overflow-x: clip en navegadores basados en Chromium.
    ========================================================================== */
 
+/**
+ * Vincula todos los enlaces internos (`#seccion`) al desplazamiento nativo suave.
+ */
 function initSmoothAnchors() {
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
@@ -406,6 +416,10 @@ function initSmoothAnchors() {
   });
 }
 
+/**
+ * Desplaza la ventana hacia un elemento objetivo compensando la altura de la cabecera fija.
+ * @param {HTMLElement | null} el - Elemento destino del documento.
+ */
 function scrollToTarget(el) {
   if (!el) return;
   const offset = el.id === 'proyectos' ? 0 : -92;
@@ -414,9 +428,12 @@ function scrollToTarget(el) {
 }
 
 /* ==========================================================================
-   1. LIVE FICTITIOUS LINUX TELEMETRY HUD
+   1. TELEMETRÍA SIMULADA EN CABECERA (ESTILO LINUX HUD)
    ========================================================================== */
 
+/**
+ * Inicializa el reloj local, el contador de uptime y la telemetría visual de CPU/RAM/TEMP.
+ */
 function initTelemetryHUD() {
   const cpuEl = document.getElementById('hud-cpu');
   const cpuBarEl = document.getElementById('hud-cpu-bar');
@@ -465,7 +482,7 @@ function initTelemetryHUD() {
 }
 
 /* ==========================================================================
-   2. ATMOSPHERIC DEPTH GALLERY (SCROLL-LOCKED Z-AXIS TUNNEL)
+   2. TÚNEL 3D DE PROYECTOS (PROFUNDIDAD Z CON AJUSTE EXACTO POR PROYECTO)
    ========================================================================== */
 
 let currentDepthIdx = -1;
@@ -473,6 +490,10 @@ let refreshDepthTheme = () => {};
 let refreshDepthLang = () => {};
 let activeCertFilter = 'all';
 
+/**
+ * Construye el escenario 3D en eje Z, los controles de salto y el ciclo de animación.
+ * Utiliza ajuste entero (`Math.round`) para evitar paradas borrosas entre proyectos.
+ */
 function initDepthGallery() {
   const trackEl = document.getElementById('proyectos');
   const viewportEl = document.getElementById('depth-viewport');
@@ -486,6 +507,19 @@ function initDepthGallery() {
   const hudSection = document.getElementById('hud-section');
 
   const cards = [];
+  const jumpBtns = [];
+  const total = PROJECTS.length;
+
+  const prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
+  prevBtn.className = 'depth-jump-btn depth-jump-btn--arrow';
+  prevBtn.setAttribute('aria-label', 'Proyecto anterior');
+  prevBtn.textContent = '‹';
+  prevBtn.addEventListener('click', () => {
+    const prev = (Math.max(0, currentDepthIdx) - 1 + total) % total;
+    scrollToProject(prev);
+  });
+  navEl.appendChild(prevBtn);
 
   PROJECTS.forEach((p, idx) => {
     const card = document.createElement('article');
@@ -494,11 +528,12 @@ function initDepthGallery() {
     card.innerHTML = `
       <div class="z-card__chrome">
         <span class="z-card__chrome-addr">${p.addr} // ${p.id}</span>
-        <span>${p.layer}</span>
+        <span>${p.stack}</span>
+        <span>${p.status}</span>
       </div>
       <div class="z-card__media">
         <img class="z-card__img" src="${p.image}" alt="${p.title}" loading="eager" />
-        <span class="z-card__inspect-pill">CLICK PARA INSPECCIONAR ↗</span>
+        <span class="z-card__inspect-pill">${t('card_pill')}</span>
       </div>
     `;
     card.addEventListener('click', () => {
@@ -510,11 +545,25 @@ function initDepthGallery() {
 
     const navBtn = document.createElement('button');
     navBtn.type = 'button';
-    navBtn.className = 'depth-nav__btn';
-    navBtn.innerHTML = `<span class="depth-nav__bar"></span><span>${p.id} ${p.title.split(' ')[0]}</span>`;
+    navBtn.className = 'depth-jump-btn';
+    navBtn.dataset.idx = idx;
+    navBtn.textContent = p.id;
+    navBtn.title = p.title;
     navBtn.addEventListener('click', () => scrollToProject(idx));
     navEl.appendChild(navBtn);
+    jumpBtns.push(navBtn);
   });
+
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'depth-jump-btn depth-jump-btn--arrow';
+  nextBtn.setAttribute('aria-label', 'Siguiente proyecto');
+  nextBtn.textContent = '›';
+  nextBtn.addEventListener('click', () => {
+    const next = (Math.max(0, currentDepthIdx) + 1) % total;
+    scrollToProject(next);
+  });
+  navEl.appendChild(nextBtn);
 
   document.getElementById('btn-inspect').addEventListener('click', () => {
     openProjectModal(PROJECTS[Math.max(0, currentDepthIdx)]);
@@ -522,19 +571,19 @@ function initDepthGallery() {
 
   function scrollToProject(idx) {
     const trackTop = trackEl.offsetTop;
-    const scrollable = trackEl.offsetHeight - window.innerHeight;
-    const targetY = trackTop + (idx / (PROJECTS.length - 1)) * scrollable;
+    const scrollable = Math.max(1, trackEl.offsetHeight - window.innerHeight);
+    const targetY = trackTop + (idx / (total - 1)) * scrollable;
     window.scrollTo({ top: targetY, behavior: 'smooth' });
   }
 
-  // Cipher / scramble text transition
+  // Transición tipo cifrado hexadecimal al cambiar el título activo
   const GLYPHS = '01ABCDEFXZ_/#';
   let scrambleTimer = null;
 
   function scrambleText(el, finalText) {
     clearInterval(scrambleTimer);
     let frame = 0;
-    const totalFrames = 14;
+    const totalFrames = 12;
     scrambleTimer = setInterval(() => {
       frame += 1;
       const locked = Math.floor((frame / totalFrames) * finalText.length);
@@ -548,7 +597,7 @@ function initDepthGallery() {
         clearInterval(scrambleTimer);
         el.textContent = finalText;
       }
-    }, 24);
+    }, 20);
   }
 
   function applyDepthMood(p) {
@@ -582,9 +631,7 @@ function initDepthGallery() {
 
     applyDepthMood(p);
 
-    document.getElementById('flank-num').textContent = p.id;
-    const totalEl = document.getElementById('flank-total');
-    if (totalEl) totalEl.textContent = `/ ${String(PROJECTS.length).padStart(2, '0')}`;
+    document.getElementById('flank-num').textContent = `${p.id} / ${String(total).padStart(2, '0')}`;
     const pTitle = (currentLang === 'en' && p.titleEn) ? p.titleEn : p.title;
     const pDesc = (currentLang === 'en' && p.descEn) ? p.descEn : p.desc;
     scrambleText(document.getElementById('flank-title'), pTitle);
@@ -601,17 +648,17 @@ function initDepthGallery() {
       hudSection.textContent = `0x01_DEPTH_${p.id}`;
     }
 
-    document.querySelectorAll('.depth-nav__btn').forEach((btn, i) => {
+    jumpBtns.forEach((btn, i) => {
       btn.classList.toggle('is-active', i === idx);
     });
   }
 
-  // Ambient Z-depth particles + velocity ribbon
-  const particles = Array.from({ length: 56 }, () => ({
+  // Partículas ambientales en profundidad Z para reforzar la sensación de túnel
+  const particles = Array.from({ length: 48 }, () => ({
     x: (Math.random() - 0.5) * 1800,
     y: (Math.random() - 0.5) * 1100,
     z: Math.random() * 1400,
-    size: 1 + Math.random() * 1.5
+    size: 1 + Math.random() * 1.4
   }));
 
   function resizeCanvas() {
@@ -640,11 +687,11 @@ function initDepthGallery() {
     const w = window.innerWidth;
     const h = window.innerHeight;
     const isLight = document.documentElement.getAttribute('data-theme') === 'vague-light';
-    const cx = w * 0.5 + smoothMX * 26;
-    const cy = h * 0.52 + smoothMY * 18;
+    const cx = w * 0.5 + smoothMX * 22;
+    const cy = h * 0.45 + smoothMY * 14;
     ctx.clearRect(0, 0, w, h);
 
-    const speed = 0.6 + vel * 26;
+    const speed = 0.55 + vel * 28;
     particles.forEach((pt) => {
       pt.z -= speed;
       if (pt.z < 10) pt.z = 1400;
@@ -655,28 +702,12 @@ function initDepthGallery() {
       const sy = cy + pt.y * scale;
       if (sx < -20 || sx > w + 20 || sy < -20 || sy > h + 20) return;
 
-      const alpha = Math.min(0.38, (1 - pt.z / 1400) * 0.45);
+      const alpha = Math.min(0.32, (1 - pt.z / 1400) * 0.38);
       ctx.fillStyle = isLight
-        ? `rgba(24, 24, 27, ${(alpha * 0.65).toFixed(3)})`
+        ? `rgba(24, 24, 27, ${(alpha * 0.6).toFixed(3)})`
         : `rgba(220, 220, 224, ${alpha.toFixed(3)})`;
       ctx.fillRect(sx, sy, pt.size * scale * 0.65, pt.size * scale * 0.65);
     });
-
-    ctx.save();
-    ctx.strokeStyle = isLight ? p.accentLight : p.accentDark;
-    ctx.globalAlpha = isLight ? 0.2 : 0.14;
-    ctx.lineWidth = 1.25;
-    ctx.beginPath();
-    for (let i = 0; i <= 40; i++) {
-      const t = i / 40;
-      const px = w * (0.2 + t * 0.6);
-      const wave = Math.sin(t * Math.PI * 2.4 + smoothZ * 1.4 + time * 0.0005) * (26 + Math.abs(vel) * 85);
-      const py = cy + wave + smoothMY * 18;
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.stroke();
-    ctx.restore();
   }
 
   function raf(time) {
@@ -684,67 +715,87 @@ function initDepthGallery() {
     const scrollable = Math.max(1, trackEl.offsetHeight - window.innerHeight);
     const inViewport = rect.bottom > 0 && rect.top < window.innerHeight;
     const rawProgress = Math.max(0, Math.min(1, -rect.top / scrollable));
-    const targetZ = rawProgress * (PROJECTS.length - 1);
 
-    smoothZ += (targetZ - smoothZ) * 0.12;
+    // Ajuste entero exacto: fija siempre un proyecto completo en el centro sin quedar borroso
+    const targetIdx = Math.max(0, Math.min(total - 1, Math.round(rawProgress * (total - 1))));
+    smoothZ += (targetIdx - smoothZ) * 0.17;
+    if (Math.abs(targetIdx - smoothZ) < 0.002) smoothZ = targetIdx;
+
     const instantVel = smoothZ - lastZ;
     lastZ = smoothZ;
-    smoothVel += (instantVel - smoothVel) * 0.14;
+    smoothVel += (instantVel - smoothVel) * 0.16;
 
     smoothMX += (mouseX - smoothMX) * 0.06;
     smoothMY += (mouseY - smoothMY) * 0.06;
 
     if (inViewport) {
-      fillEl.style.width = `${(rawProgress * 100).toFixed(1)}%`;
+      fillEl.style.width = `${((targetIdx / (total - 1)) * 100).toFixed(1)}%`;
 
       const inTunnel = rect.top <= 10 && rect.bottom >= window.innerHeight - 10;
       if (rawProgress <= 0.003) lockState.textContent = t('depth_ready');
       else if (rawProgress >= 0.995) lockState.textContent = t('depth_unlocked');
-      else lockState.textContent = `LOCKED :: LAYER ${String(Math.round(smoothZ) + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`;
+      else lockState.textContent = `LOCKED :: LAYER ${String(targetIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
 
-      const nearestIdx = Math.max(0, Math.min(PROJECTS.length - 1, Math.round(smoothZ)));
-      updateFlankingUI(nearestIdx, inTunnel);
+      updateFlankingUI(targetIdx, inTunnel);
 
       if (inTunnel && hudSection) {
-        hudSection.textContent = `0x01_DEPTH_${PROJECTS[nearestIdx].id}`;
+        hudSection.textContent = `0x01_DEPTH_${PROJECTS[targetIdx].id}`;
         document.querySelectorAll('.nav-link').forEach((link) => {
           link.classList.toggle('is-active', link.dataset.section === 'proyectos');
         });
       }
 
-      const Z_SPACING = 760;
+      const isNarrow = window.innerWidth < 760;
+      const spreadX = isNarrow ? 55 : 300;
+
       cards.forEach((card, idx) => {
-        const p = PROJECTS[idx];
-        const diff = idx - smoothZ;
-        const z = -diff * Z_SPACING;
-        const breathe = Math.sin(time * 0.0014 + idx * 1.4) * 4;
-        const depthFactor = Math.max(0.25, 1 - Math.abs(diff) * 0.25);
-        const px = p.offsetX * Math.min(1, Math.abs(diff)) + smoothMX * 22 * depthFactor;
-        const py = p.offsetY * Math.min(1, Math.abs(diff)) + breathe + smoothMY * 15 * depthFactor;
+        const diff = idx - smoothZ; // 0 = tarjeta focal activa, >0 = detrás en el túnel, <0 = superada
+        const absDiff = Math.abs(diff);
+        const dir = idx % 2 === 1 ? 1 : -1;
 
-        const rotY = smoothMX * 5 + diff * 2.8;
-        const rotX = -smoothMY * 3.8 - smoothVel * 30;
-
-        let opacity = 1;
+        let x = 0;
+        let y = 0;
+        let z = 0;
+        let scale = 1;
+        let rotY = 0;
+        let rotX = 0;
+        let opacity = 0;
         let blur = 0;
-        if (diff > 0) {
-          opacity = Math.max(0, 1 - diff * 0.44);
-          blur = Math.min(7, diff * 2.4);
-        } else {
+        let bright = 1;
+
+        if (diff >= -0.04 && diff <= 2.4) {
+          // La tarjeta activa (diff ~ 0) se clava al centro sin desplazamiento ni desenfoque
+          const tBack = Math.max(0, diff);
+          x = dir * Math.min(2.2, tBack) * spreadX;
+          y = -tBack * (isNarrow ? 24 : 44);
+          z = -tBack * 420;
+          scale = Math.max(0.48, 1 - tBack * 0.17);
+          rotY = tBack > 0.05 ? -dir * Math.min(11, tBack * 7) : smoothMX * 1.4;
+          rotX = tBack > 0.05 ? 0 : -smoothMY * 1.1;
+          opacity = Math.max(0, 1 - tBack * 0.34);
+          // Zona libre de desenfoque alrededor del plano focal (diff <= 0.28)
+          blur = tBack > 0.28 ? Math.min(6.5, (tBack - 0.28) * 2.9) : 0;
+          bright = tBack > 0.2 ? Math.max(0.42, 1 - (tBack - 0.2) * 0.26) : 1;
+        } else if (diff < -0.04 && diff > -0.95) {
           const past = -diff;
-          opacity = Math.max(0, 1 - past * 1.25);
-          blur = Math.min(10, past * 7);
+          y = past * 28;
+          z = past * 460;
+          scale = 1 + past * 0.3;
+          opacity = Math.max(0, 1 - past * 1.55);
+          blur = past > 0.22 ? (past - 0.22) * 5 : 0;
         }
 
-        const isFocal = Math.abs(diff) < 0.42;
+        const isFocal = idx === targetIdx && absDiff < 0.32;
         card.classList.toggle('is-focal', isFocal);
-        card.style.zIndex = Math.round(100 - Math.abs(diff) * 20);
+        card.style.zIndex = String(100 - Math.round(absDiff * 20));
         card.style.opacity = opacity.toFixed(3);
-        card.style.filter = blur > 0.25 ? `blur(${blur.toFixed(1)}px)` : 'none';
-        card.style.transform = `perspective(1200px) translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        card.style.filter = (blur > 0.15 || bright < 0.99)
+          ? `blur(${blur.toFixed(1)}px) brightness(${bright.toFixed(2)})`
+          : 'none';
+        card.style.transform = `perspective(1350px) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       });
 
-      drawAmbient(time, smoothVel, PROJECTS[nearestIdx]);
+      drawAmbient(time, smoothVel, PROJECTS[targetIdx]);
     }
 
     requestAnimationFrame(raf);
@@ -754,6 +805,10 @@ function initDepthGallery() {
   requestAnimationFrame(raf);
 }
 
+/**
+ * Abre el modal de inspección con la captura real, ficha técnica y enlace al repositorio.
+ * @param {object} p - Objeto de proyecto perteneciente al arreglo `PROJECTS`.
+ */
 function openProjectModal(p) {
   document.getElementById('proj-modal-addr').textContent = `${p.addr} :: ${p.layer}`;
   const imgEl = document.getElementById('proj-modal-img');
@@ -772,9 +827,13 @@ function openProjectModal(p) {
 }
 
 /* ==========================================================================
-   3. CERTIFICATES GRID + FILTER + DETAIL MODAL
+   3. REJILLA DE CERTIFICADOS, FILTROS POR CATEGORÍA Y MODAL DE CREDENCIAL
    ========================================================================== */
 
+/**
+ * Renderiza las tarjetas de certificaciones verificadas filtradas por categoría.
+ * @param {string} [filter='all'] - Categoría activa (`all`, `cloud`, `ai`, `security`).
+ */
 function renderCertificates(filter = 'all') {
   activeCertFilter = filter;
   const grid = document.getElementById('certs-grid');
@@ -825,6 +884,10 @@ function initCertFilters() {
   });
 }
 
+/**
+ * Muestra el detalle completo de un certificado y su enlace público de verificación en Credly.
+ * @param {object} cert - Registro del certificado perteneciente a `CERTIFICATES`.
+ */
 function openCertModal(cert) {
   const yearStr = (currentLang === 'en' && cert.yearEn) ? cert.yearEn : cert.year;
   document.getElementById('cert-modal-addr').textContent = `${cert.addr} :: VERIFIED CREDENTIAL`;
@@ -844,7 +907,7 @@ function openCertModal(cert) {
 }
 
 /* ==========================================================================
-   4. SCROLL REVEAL & ACTIVE MEMORY BANK TRACKER
+   4. REVELADO PROGRESIVO AL SCROLL Y SEGUIMIENTO DE SECCIÓN ACTIVA
    ========================================================================== */
 
 let revealObserver;
@@ -896,7 +959,7 @@ function initSectionTracker() {
 }
 
 /* ==========================================================================
-   5. THEME TOGGLE, MODALS, COMMAND PALETTE (Ctrl+K) & COPY EMAIL
+   5. SELECTOR DE TEMA, MODALES, PALETA DE COMANDOS (Ctrl+K) Y CONTACTO
    ========================================================================== */
 
 function initTheme() {
@@ -914,6 +977,11 @@ function initTheme() {
   });
 }
 
+/**
+ * Abre un diálogo modal por su identificador. Para el modal de CV monta dinámicamente
+ * el iframe del PDF con el fin de evitar artefactos residuales del compositor en Chromium.
+ * @param {string} id - Atributo `id` del contenedor `.modal-backdrop`.
+ */
 function openModal(id) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -937,6 +1005,9 @@ function openModal(id) {
   }
 }
 
+/**
+ * Cierra todos los modales visibles y desmonta el iframe del visor de CV.
+ */
 function closeAllModals() {
   document.querySelectorAll('.modal-backdrop').forEach((m) => {
     m.hidden = true;
@@ -1041,7 +1112,7 @@ function initModalsAndActions() {
     }, 2200);
   });
 
-  // Direct Contact Form via FormSubmit AJAX (GitHub Pages friendly, no backend)
+  // Envío directo de mensajes vía FormSubmit AJAX (compatible con sitios estáticos en GitHub Pages)
   const form = document.getElementById('contact-form');
   const statusEl = document.getElementById('cf-status');
   const submitBtn = document.getElementById('cf-submit');
@@ -1099,9 +1170,13 @@ function initModalsAndActions() {
 }
 
 /* ==========================================================================
-   LANGUAGE SWITCHER (ES / EN)
+   6. SELECTOR DE IDIOMA EN VIVO (ES / EN)
    ========================================================================== */
 
+/**
+ * Aplica el idioma seleccionado a todos los nodos `data-i18n`, controles dinámicos y persistencia local.
+ * @param {'es' | 'en'} lang - Código de idioma objetivo.
+ */
 function applyLanguage(lang) {
   currentLang = lang === 'en' ? 'en' : 'es';
   localStorage.setItem('portfolio-lang', currentLang);
@@ -1125,7 +1200,7 @@ function applyLanguage(lang) {
     el.dataset.text = val;
   });
 
-  // Update form placeholders & copy email label
+  // Sincroniza los textos guía del formulario y la etiqueta de copiado de correo
   const nIn = document.getElementById('cf-name');
   const eIn = document.getElementById('cf-email');
   const mIn = document.getElementById('cf-message');
@@ -1155,9 +1230,12 @@ function initLanguageSwitcher() {
 }
 
 /* ==========================================================================
-   6. VISUAL POLISH: BOOT PRELOADER, MAGNETIC/HEX, BORDER SPOTLIGHT, PROGRESS BUS
+   7. DETALLES VISUALES: PRECARGA BOOT, EFECTO MAGNÉTICO, SPOTLIGHT Y BARRA DE PROGRESO
    ========================================================================== */
 
+/**
+ * Ejecuta la cortina breve de arranque (~0.7 s) respetando `prefers-reduced-motion`.
+ */
 function initBootPreloader() {
   const curtain = document.getElementById('boot-curtain');
   if (!curtain) return;
@@ -1218,7 +1296,7 @@ function initHeroPolish() {
     });
   }
 
-  // Fast hex scramble on /PROC/ALLAN_PROFILE rows (respects live ES/EN language switch!)
+  // Efecto rápido de decodificación hexadecimal en las filas interactivas de /PROC/ALLAN_PROFILE
   const GLYPHS = '0123456789ABCDEF_X';
   document.querySelectorAll('.spec-row--link dt').forEach((dt) => {
     let timer = null;
@@ -1274,7 +1352,7 @@ function initGlobalProgressBus() {
 }
 
 /* ==========================================================================
-   BOOT
+   INICIALIZACIÓN DEL PORTAFOLIO
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
