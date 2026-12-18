@@ -13,6 +13,7 @@ Cada proyecto vive en su propio repositorio independiente. Este repositorio cent
 | Periodo y Materia | Proyectos Vinculados | Índice |
 |---|---|---|
 | **2026-1 — Bases de Datos 1** | Home Staging DB System (`ProyectoBaseDeDatos`) | [Abrir índice](./2026-1%20-%20Bases%20de%20Datos%201/README.md) |
+| **2026-2 — Bases de Datos 2** | Wellhub DW — Data Warehouse & BI (`wellhub-dw-entrega`) | [Abrir índice](./2026-2%20-%20Bases%20de%20Datos%202/README.md) |
 | **2026-2 — Lenguajes de Programación** | Sistema de Solicitudes Estudiantiles (`proyecto-integrador`) · Ecos del Umbral · EjemploSeg (Laravel) · 2D Desert Platformer · Android SQLite Manager · RPG Logic Engine (Prolog) | [Abrir índice](./2026-2%20-%20Lenguajes%20de%20Programaci%C3%B3n/README.md) |
 
 ### Hackathons y Proyectos Extracurriculares
@@ -70,7 +71,7 @@ python3 -m http.server 5173
 
 | Indicador | Valor |
 |---|---|
-| Commits totales | 23 |
+| Commits totales | 25 |
 | Issues/PRs fusionados | 1 ([PR #1](https://github.com/becerrallan/becerrallan.github.io/pull/1) — `guia-portafolio-uees` → `main`) |
 | Cobertura de pruebas | N/A (sitio estático verificado con pruebas visuales desktop/móvil y `node --check`) |
 | Última actualización | 2026-12-17 |
