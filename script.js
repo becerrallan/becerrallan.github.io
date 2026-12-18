@@ -1,6 +1,6 @@
 /* ==========================================================================
    DATOS DEL PORTAFOLIO E INTERACCIONES PRINCIPALES
-   Idioma oficial de comentarios: Español (según guía técnica del portafolio).
+   Idioma de comentarios: Español.
    ========================================================================== */
 
 let currentLang = localStorage.getItem('portfolio-lang') === 'en' ? 'en' : 'es';
