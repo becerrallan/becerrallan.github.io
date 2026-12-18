@@ -751,7 +751,7 @@ button {
 
 .depth-track {
   position: relative;
-  height: 360vh;
+  height: 410vh;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -845,9 +845,9 @@ button {
 
 .z-card {
   position: absolute;
-  width: min(675px, 64vw);
+  width: min(700px, 68vw);
   max-height: 53vh;
-  aspect-ratio: 16 / 10.6;
+  aspect-ratio: 16 / 9.5;
   border-radius: 10px;
   border: 1px solid var(--border-strong);
   background: #101114;
@@ -939,15 +939,16 @@ button {
 
 .proj-modal-media {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  max-height: 56vh;
   border-bottom: 1px solid var(--border);
-  background: #141415;
+  background: #0e0f12;
   overflow: hidden;
 }
 
 .proj-modal-img {
   width: 100%;
-  height: 100%;
+  height: auto;
+  max-height: 56vh;
   object-fit: cover;
   object-position: top center;
   display: block;

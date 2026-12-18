@@ -19,4 +19,4 @@
 
 ---
 
-[← Volver al índice principal del portafolio](../README.md)
+[← Volver al portafolio web](https://becerrallan.github.io/) · [Ver índice en GitHub](https://github.com/becerrallan/becerrallan.github.io#readme)

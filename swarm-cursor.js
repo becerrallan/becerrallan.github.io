@@ -32,6 +32,9 @@
     '.z-card.is-focal'
   ].join(', ');
 
+  /**
+   * Motor de partículas 3D sobre WebGL2 acoplado a una rejilla de fluido euleriano 2D.
+   */
   class SwarmCursorEngine {
     constructor(canvas) {
       this.canvas = canvas;
@@ -338,6 +341,14 @@
       this.theme = theme === 'vague-light' ? 'light' : 'dark';
     }
 
+    /**
+     * Calcula la distancia firmada (SDF) y el vector normal unitario respecto a un rectángulo
+     * redondeado para guiar el contorno de partículas sin invadir el texto interior.
+     * @param {number} x - Coordenada horizontal del punto en píxeles.
+     * @param {number} y - Coordenada vertical del punto en píxeles.
+     * @param {{cx: number, cy: number, hw: number, hh: number, r: number}} tr - Caja objetivo.
+     * @returns {{d: number, nx: number, ny: number}} Distancia firmada y normal exterior.
+     */
     rectSDF(x, y, tr) {
       const qx = Math.abs(x - tr.cx) - (tr.hw - tr.r);
       const qy = Math.abs(y - tr.cy) - (tr.hh - tr.r);
@@ -372,6 +383,12 @@
       return [u, v];
     }
 
+    /**
+     * Avanza un paso del campo de velocidad 2D: inyección de fuerzas (cursor o borde SDF),
+     * confinamiento de vorticidad, advección semi-lagrangiana y proyección de presión (Jacobi).
+     * @param {number} dt - Delta de tiempo en segundos (acotado para estabilidad numérica).
+     * @param {number} timeSec - Tiempo transcurrido en segundos.
+     */
     stepFluid(dt, timeSec) {
       const gw = this.gw, gh = this.gh;
       const px = this.pointer.x, py = this.pointer.y;
@@ -469,6 +486,12 @@
       }
     }
 
+    /**
+     * Integra posiciones y velocidades de las partículas con 2 subpasos: repulsión local vía
+     * spatial hashing, atracción al cursor o perímetro SDF y ordenamiento por profundidad Z.
+     * @param {number} dt - Delta de tiempo en segundos.
+     * @param {number} timeSec - Tiempo transcurrido en segundos.
+     */
     stepParticles(dt, timeSec) {
       const N = this.count;
       const tr = this.targetRect;

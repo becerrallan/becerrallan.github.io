@@ -27,7 +27,7 @@ const I18N = {
     spec_focus_k: 'ENFOQUE',
     spec_focus_v: 'Backend · AWS Cloud · Ciberseguridad',
     spec_proj_k: '0x01 PROYECTOS',
-    spec_proj_v: '06 en túnel 3D · +3 en archivo',
+    spec_proj_v: '07 en túnel 3D · +3 en archivo',
     spec_cert_k: '0x02 CERTIFICADOS',
     spec_cert_v: '05 credenciales AWS & Cisco',
     proj_inspect: 'Inspeccionar Proyecto ↗',
@@ -116,7 +116,7 @@ const I18N = {
     spec_focus_k: 'FOCUS',
     spec_focus_v: 'Backend · AWS Cloud · Cybersecurity',
     spec_proj_k: '0x01 PROJECTS',
-    spec_proj_v: '06 in 3D tunnel · +3 in archive',
+    spec_proj_v: '07 in 3D tunnel · +3 in archive',
     spec_cert_k: '0x02 CERTIFICATES',
     spec_cert_v: '05 verified AWS & Cisco badges',
     proj_inspect: 'Inspect Project ↗',
@@ -244,13 +244,14 @@ const PROJECTS = [
   {
     id: '03',
     addr: '0x03C8',
-    title: 'Net-Zero Supply Chain',
-    desc: 'Plataforma logística enfocada en sostenibilidad de cadenas de suministro desarrollada en SpaceHACK for Sustainability (ASU), con procesamiento de datos y reconocimiento de participación destacada.',
-    descEn: 'Sustainability-driven supply chain logistics platform built at SpaceHACK for Sustainability (ASU), featuring data processing and awarded an official notable participation distinction.',
-    stack: 'Data · Sustainability',
-    tags: ['Procesamiento de Datos', 'SpaceHACK ASU', 'Supply Chain', 'Innovación'],
-    layer: 'DATA / HACKATHON',
-    status: 'SPACEHACK ASU · EXTRACURRICULAR',
+    title: 'Sistema de Solicitudes Estudiantiles',
+    titleEn: 'Student Requests Portal',
+    desc: 'Proyecto integrador colaborativo en Laravel, PostgreSQL y SWI-Prolog para gestionar trámites académicos desde el portal del estudiante. Como contribuidor (Grupo 4), desarrollé la API del chatbot, persistencia en BD, seguridad, rutas de trámites y verificación de documentos en Prolog.',
+    descEn: 'Collaborative capstone web platform built with Laravel, PostgreSQL, and SWI-Prolog for managing academic requests from the student portal. As a contributor (Group 4), I built the chatbot API, database persistence, API security, request routes, and Prolog document verification.',
+    stack: 'Laravel · PHP · Prolog',
+    tags: ['Laravel', 'PHP', 'SWI-Prolog', 'PostgreSQL', 'Blade', 'API REST'],
+    layer: 'FULLSTACK / PROLOG API',
+    status: '2026-2 · LENGUAJES DE PROG.',
     year: '2026',
     accentDark: '#8ea89b',
     accentLight: '#547364',
@@ -260,8 +261,8 @@ const PROJECTS = [
     moodB: 'rgba(168, 196, 217, 0.06)',
     offsetX: -16,
     offsetY: 12,
-    image: 'assets/projects/03-netzero.jpg',
-    repo: 'https://github.com/becerrallan'
+    image: 'assets/projects/03-solicitudes-estudiantiles.jpg',
+    repo: 'https://github.com/sandbox-lab-david/proyecto-integrador'
   },
   {
     id: '04',
@@ -289,8 +290,8 @@ const PROJECTS = [
     id: '05',
     addr: '0x05E6',
     title: '2D Desert Platformer',
-    desc: 'Videojuego 2D en Unity y C# ambientado en el desierto: personaje saltando cactus de daño, hongos curativos, coleccionables, bandera meta y HUD de corazones con scripts modulares POO.',
-    descEn: 'Unity 2D desert platformer built with modular OOP C# scripts: cactus hazards, healing mushrooms, collectible coins, checkered goal flag, tilemaps, and a dynamic hearts HUD.',
+    desc: 'Videojuego de plataformas 2D en Unity 6 y C# con Tilemaps, obstáculos, hongos curativos, monedas, diamantes, llave, bandera meta y HUD dinámico de 4 corazones con puntaje implementados con scripts modulares POO.',
+    descEn: 'Unity 6 2D platformer built with modular OOP C# scripts: tilemaps, hazards, healing mushrooms, coins, diamonds, collectible key, goal flag, and a dynamic 4-heart & score HUD.',
     stack: 'C# · Unity',
     tags: ['C#', 'Unity 2D', 'POO', 'Tilemaps', 'Animaciones'],
     layer: 'GAME DEV / C#',
@@ -304,7 +305,7 @@ const PROJECTS = [
     moodB: 'rgba(168, 196, 217, 0.06)',
     offsetX: -12,
     offsetY: 6,
-    image: 'assets/projects/05-desert-platformer.jpg',
+    image: 'assets/projects/05-desert-platformer.png',
     repo: 'https://github.com/becerrallan/ProyectoLenguajes'
   },
   {
@@ -328,6 +329,28 @@ const PROJECTS = [
     offsetY: -6,
     image: 'assets/projects/06-ecos-del-umbral.jpg?v=2',
     repo: 'https://github.com/becerrallan/EntreDosMundos'
+  },
+  {
+    id: '07',
+    addr: '0x07A4',
+    title: 'Wellhub DW — Data Warehouse & BI',
+    desc: 'Data Warehouse con esquema en constelación en PostgreSQL 17, ETL en Pentaho y panel gerencial BI. Como contribuidor, desarrollé el diseño dimensional e implementación física del DW con particionado e histórico SCD Tipo 2.',
+    descEn: 'Constellation-schema Data Warehouse in PostgreSQL 17 with Pentaho ETL and a management BI dashboard. As a contributor, I led the dimensional design and physical DW implementation with table partitioning and SCD Type 2 history.',
+    stack: 'PostgreSQL · Pentaho · BI',
+    tags: ['PostgreSQL 17', 'PL/pgSQL', 'Data Warehouse', 'Pentaho ETL', 'SCD Tipo 2', 'TypeScript'],
+    layer: 'DATA WAREHOUSE / BI',
+    status: '2026-2 · BASES DE DATOS 2',
+    year: '2026',
+    accentDark: '#8ba9c1',
+    accentLight: '#4e6f8a',
+    bgDark: '#13161a',
+    bgLight: '#eaedea',
+    moodA: 'rgba(139, 169, 193, 0.14)',
+    moodB: 'rgba(168, 196, 217, 0.06)',
+    offsetX: -14,
+    offsetY: 8,
+    image: 'assets/projects/07-wellhub-dw.jpg',
+    repo: 'https://github.com/AlexGamerylo/wellhub-dw-entrega'
   }
 ];
 
@@ -832,7 +855,7 @@ function openProjectModal(p) {
 
 /**
  * Renderiza las tarjetas de certificaciones verificadas filtradas por categoría.
- * @param {string} [filter='all'] - Categoría activa (`all`, `cloud`, `ai`, `security`).
+ * @param {string} [filter='all'] - Categoría activa (`all`, `cloud`, `ai-data`, `security`).
  */
 function renderCertificates(filter = 'all') {
   activeCertFilter = filter;

@@ -30,7 +30,7 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261216d" />
+  <link rel="stylesheet" href="styles.css?v=20261217c" />
 </head>
 <body>
   <!-- Cortina de precarga estilo arranque (~0.7 s) -->
@@ -214,7 +214,7 @@
             <aside class="spec-sheet" aria-label="Especificaciones del perfil">
               <div class="spec-sheet__head">
                 <span>/PROC/ALLAN_PROFILE</span>
-                <span>REV 2026.1</span>
+                <span>REV 2026.2</span>
               </div>
               <dl class="spec-list">
                 <div class="spec-row">
@@ -227,7 +227,7 @@
                 </div>
                 <a href="#proyectos" class="spec-row spec-row--link">
                   <dt data-i18n="spec_proj_k">0x01 PROYECTOS</dt>
-                  <dd><span data-i18n="spec_proj_v">06 en túnel 3D · +3 en archivo</span><i>↗</i></dd>
+                  <dd><span data-i18n="spec_proj_v">07 en túnel 3D · +3 en archivo</span><i>↗</i></dd>
                 </a>
                 <a href="#certificados" class="spec-row spec-row--link">
                   <dt data-i18n="spec_cert_k">0x02 CERTIFICADOS</dt>
@@ -260,7 +260,7 @@
         <div class="depth-top-hud">
           <span>0x01 // DEPTH_TUNNEL_V2</span>
           <span class="depth-top-hud__node">
-            NODE :: <strong id="flank-num">01 / 06</strong> · <strong id="sp-addr">0x01A0</strong>
+            NODE :: <strong id="flank-num">01 / 07</strong> · <strong id="sp-addr">0x01A0</strong>
           </span>
           <span id="lock-state">READY :: SCROLL PARA ENTRAR AL TÚNEL</span>
         </div>
@@ -317,7 +317,7 @@
 
         <div class="repo-table reveal">
           <a href="https://github.com/becerrallan/ProyectoAndroid" target="_blank" rel="noreferrer" class="repo-row">
-            <span class="repo-row__addr">0x07</span>
+            <span class="repo-row__addr">0x08</span>
             <div class="repo-row__main">
               <strong class="repo-row__name">Android SQLite Manager</strong>
               <span class="repo-row__desc" data-i18n="repo_07_desc">2026-2 · Lenguajes de Programación — App Android nativa en Java &amp; Kotlin con persistencia SQLite (Contract/DbHelper) y tablas dinámicas.</span>
@@ -329,7 +329,7 @@
           </a>
 
           <a href="https://github.com/becerrallan/JuegoProlog" target="_blank" rel="noreferrer" class="repo-row">
-            <span class="repo-row__addr">0x08</span>
+            <span class="repo-row__addr">0x09</span>
             <div class="repo-row__main">
               <strong class="repo-row__name">RPG Logic Engine (Prolog)</strong>
               <span class="repo-row__desc" data-i18n="repo_08_desc">2026-2 · Lenguajes de Programación — Motor de programación lógica declarativa que modela personajes, misiones, inventarios y reglas de inferencia.</span>
@@ -341,7 +341,7 @@
           </a>
 
           <a href="https://github.com/becerrallan/becerrallan.github.io" target="_blank" rel="noreferrer" class="repo-row">
-            <span class="repo-row__addr">0x09</span>
+            <span class="repo-row__addr">0x0A</span>
             <div class="repo-row__main">
               <strong class="repo-row__name" data-i18n="repo_09_name">Portafolio Linux / Vague</strong>
               <span class="repo-row__desc" data-i18n="repo_09_desc">Este sitio: túnel 3D en profundidad Z con snap por proyecto, Swarm Cursor WebGL2 con máscara SDF y despliegue en GitHub Pages.</span>
@@ -616,9 +616,9 @@
         <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">ESC</button>
       </div>
       <div class="dmesg-log">
-        <p><span>[ 0.000142]</span> boot: inicializando portafolio v1.2-allan</p>
+        <p><span>[ 0.000142]</span> boot: inicializando portafolio v1.0-release</p>
         <p><span>[ 0.148920]</span> hud: telemetría CPU/MEM/TEMP + progress bus 1.5px activos</p>
-        <p><span>[ 0.302110]</span> depth_tunnel: 6 proyectos destacados + 3 en archivo ls ~/repos</p>
+        <p><span>[ 0.302110]</span> depth_tunnel: 7 proyectos destacados + 3 en archivo ls ~/repos</p>
         <p><span>[ 0.415000]</span> swarm_cursor: motor WebGL2 contorno + máscara SDF activo</p>
         <p><span>[ 0.491004]</span> lsmod: 5 credenciales verificadas (AWS &amp; Cisco) en Credly</p>
       </div>
@@ -635,8 +635,8 @@
         <img id="proj-modal-img" class="proj-modal-img" src="" alt="" />
       </div>
       <div class="cert-modal-body">
-        <h3 id="proj-modal-title">KernelWatch Monitor</h3>
-        <p id="proj-modal-meta" class="cert-modal-meta">KERNEL / OPS · 2026</p>
+        <h3 id="proj-modal-title">Detalle del Proyecto</h3>
+        <p id="proj-modal-meta" class="cert-modal-meta">PROYECTO · 2026</p>
         <p id="proj-modal-desc" class="cert-modal-desc"></p>
         <div class="tag-cloud" id="proj-modal-tags" style="margin-bottom: 1.35rem;"></div>
         <div class="cert-modal-actions" style="display:flex; gap:0.65rem; flex-wrap:wrap;">
@@ -689,7 +689,7 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261216d"></script>
-  <script src="swarm-cursor.js?v=20261216d"></script>
+  <script src="script.js?v=20261217c"></script>
+  <script src="swarm-cursor.js?v=20261217c"></script>
 </body>
 </html>
