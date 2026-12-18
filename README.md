@@ -71,7 +71,7 @@ python3 -m http.server 5173
 
 | Indicador | Valor |
 |---|---|
-| Commits totales | 25 |
+| Commits totales | 26 |
 | Issues/PRs fusionados | 1 ([PR #1](https://github.com/becerrallan/becerrallan.github.io/pull/1) — `guia-portafolio-uees` → `main`) |
 | Cobertura de pruebas | N/A (sitio estático verificado con pruebas visuales desktop/móvil y `node --check`) |
 | Última actualización | 2026-12-17 |
