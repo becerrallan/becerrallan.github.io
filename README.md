@@ -17,7 +17,7 @@ Cada proyecto vive en su propio repositorio independiente. Este repositorio cent
 | **2026-2 — Lenguajes de Programación** | Sistema de Solicitudes Estudiantiles (`proyecto-integrador`) · Ecos del Umbral · EjemploSeg (Laravel) · 2D Desert Platformer · Android SQLite Manager · RPG Logic Engine (Prolog) | [Abrir índice](./2026-2%20-%20Lenguajes%20de%20Programaci%C3%B3n/README.md) |
 
 ### Hackathons y Proyectos Extracurriculares
-- **Luca — Asistente Financiero IA** *(Hackathon de Agentes de IA, 2026)*: Asistente conversacional en Python (FastAPI + WhatsApp + Webapp) para seguimiento financiero, flujo neto y presupuestos.
+- **Luca — Asistente Financiero IA** *(Hackathon de Agentes de IA, 2026)* — [mchavez23MC/asistente-financiero](https://github.com/mchavez23MC/asistente-financiero): Asistente conversacional en Python (FastAPI + WhatsApp + Webapp) para seguimiento financiero, flujo neto y presupuestos.
 
 ---
 
@@ -71,8 +71,8 @@ python3 -m http.server 5173
 
 | Indicador | Valor |
 |---|---|
-| Commits totales | 26 |
-| Issues/PRs fusionados | 1 ([PR #1](https://github.com/becerrallan/becerrallan.github.io/pull/1) — `guia-portafolio-uees` → `main`) |
+| Commits totales | 29 |
+| Issues/PRs fusionados | 0 / 2 ([PR #1](https://github.com/becerrallan/becerrallan.github.io/pull/1), [PR #2](https://github.com/becerrallan/becerrallan.github.io/pull/2)) |
 | Cobertura de pruebas | N/A (sitio estático verificado con pruebas visuales desktop/móvil y `node --check`) |
 | Última actualización | 2026-12-17 |
 

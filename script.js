@@ -1,6 +1,6 @@
 /* ==========================================================================
    DATOS DEL PORTAFOLIO E INTERACCIONES PRINCIPALES
-   Idioma oficial de comentarios: Español (según guía técnica del portafolio).
+   Idioma de comentarios: Español.
    ========================================================================== */
 
 let currentLang = localStorage.getItem('portfolio-lang') === 'en' ? 'en' : 'es';
@@ -239,7 +239,7 @@ const PROJECTS = [
     offsetX: 22,
     offsetY: 10,
     image: 'assets/projects/02-luca-ai.png',
-    repo: 'https://github.com/becerrallan'
+    repo: 'https://github.com/mchavez23MC/asistente-financiero'
   },
   {
     id: '03',
