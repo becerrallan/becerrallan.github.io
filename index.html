@@ -30,7 +30,7 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261216d" />
+  <link rel="stylesheet" href="styles.css?v=20261217a" />
 </head>
 <body>
   <!-- Cortina de precarga estilo arranque (~0.7 s) -->
@@ -214,7 +214,7 @@
             <aside class="spec-sheet" aria-label="Especificaciones del perfil">
               <div class="spec-sheet__head">
                 <span>/PROC/ALLAN_PROFILE</span>
-                <span>REV 2026.1</span>
+                <span>REV 2026.2</span>
               </div>
               <dl class="spec-list">
                 <div class="spec-row">
@@ -302,12 +302,44 @@
       </div>
     </section>
 
-    <!-- ================= 0x01b ÍNDICE DE REPOSITORIOS ADICIONALES (ls ~/repos) ================= -->
-    <section class="section section--compact repo-archive" id="archivo-repos" aria-label="Otros repositorios en GitHub">
+    <!-- ================= 0x01b ÍNDICES POR MATERIA Y REPOSITORIOS ADICIONALES (ls ~/repos) ================= -->
+    <section class="section section--compact repo-archive" id="archivo-repos" aria-label="Índices por materia y otros repositorios en GitHub">
       <div class="container">
         <div class="repo-archive__head reveal">
           <div>
-            <span class="section-kicker" data-i18n="repo_kicker">0x01b // LS ~/REPOS :: ARCHIVO ADICIONAL</span>
+            <span class="section-kicker" data-i18n="courses_kicker">0x01b // TREE ~/MATERIAS :: ÍNDICES POR PERIODO</span>
+            <h2 class="repo-archive__title" data-i18n="courses_title">Carpetas por Periodo y Materia</h2>
+          </div>
+          <a href="https://github.com/becerrallan/becerrallan.github.io" target="_blank" rel="noreferrer" class="meta-link repo-archive__all" data-i18n="courses_repo">
+            VER ESTRUCTURA EN GITHUB ↗
+          </a>
+        </div>
+
+        <div class="course-index-grid reveal">
+          <a href="./2026-1%20-%20Bases%20de%20Datos%201/" class="course-index-card">
+            <div class="course-index-card__top">
+              <span class="course-index-card__dir">DIR // 2026-1</span>
+              <span class="course-index-card__count" data-i18n="course_01_count">01 proyecto</span>
+            </div>
+            <strong class="course-index-card__name">2026-1 - Bases de Datos 1</strong>
+            <span class="course-index-card__desc" data-i18n="course_01_desc">Home Staging DB System — Java 21, JavaFX, PostgreSQL 17 y PL/pgSQL.</span>
+            <span class="course-index-card__link" data-i18n="course_open">Abrir índice de materia ↗</span>
+          </a>
+
+          <a href="./2026-2%20-%20Lenguajes%20de%20Programaci%C3%B3n/" class="course-index-card">
+            <div class="course-index-card__top">
+              <span class="course-index-card__dir">DIR // 2026-2</span>
+              <span class="course-index-card__count" data-i18n="course_02_count">06 proyectos</span>
+            </div>
+            <strong class="course-index-card__name">2026-2 - Lenguajes de Programación</strong>
+            <span class="course-index-card__desc" data-i18n="course_02_desc">Sistema de Solicitudes Estudiantiles, Ecos del Umbral, EjemploSeg, Desert Platformer, Android SQLite y Prolog.</span>
+            <span class="course-index-card__link" data-i18n="course_open">Abrir índice de materia ↗</span>
+          </a>
+        </div>
+
+        <div class="repo-archive__head repo-archive__head--sub reveal">
+          <div>
+            <span class="section-kicker" data-i18n="repo_kicker">0x01c // LS ~/REPOS :: ARCHIVO ADICIONAL</span>
             <h2 class="repo-archive__title" data-i18n="repo_title">Otros Proyectos en GitHub</h2>
           </div>
           <a href="https://github.com/becerrallan?tab=repositories" target="_blank" rel="noreferrer" class="meta-link repo-archive__all" data-i18n="repo_all">
@@ -616,7 +648,7 @@
         <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">ESC</button>
       </div>
       <div class="dmesg-log">
-        <p><span>[ 0.000142]</span> boot: inicializando portafolio v1.2-allan</p>
+        <p><span>[ 0.000142]</span> boot: inicializando portafolio v1.0-release</p>
         <p><span>[ 0.148920]</span> hud: telemetría CPU/MEM/TEMP + progress bus 1.5px activos</p>
         <p><span>[ 0.302110]</span> depth_tunnel: 6 proyectos destacados + 3 en archivo ls ~/repos</p>
         <p><span>[ 0.415000]</span> swarm_cursor: motor WebGL2 contorno + máscara SDF activo</p>
@@ -635,8 +667,8 @@
         <img id="proj-modal-img" class="proj-modal-img" src="" alt="" />
       </div>
       <div class="cert-modal-body">
-        <h3 id="proj-modal-title">KernelWatch Monitor</h3>
-        <p id="proj-modal-meta" class="cert-modal-meta">KERNEL / OPS · 2026</p>
+        <h3 id="proj-modal-title">Detalle del Proyecto</h3>
+        <p id="proj-modal-meta" class="cert-modal-meta">PROYECTO · 2026</p>
         <p id="proj-modal-desc" class="cert-modal-desc"></p>
         <div class="tag-cloud" id="proj-modal-tags" style="margin-bottom: 1.35rem;"></div>
         <div class="cert-modal-actions" style="display:flex; gap:0.65rem; flex-wrap:wrap;">
@@ -689,7 +721,7 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261216d"></script>
-  <script src="swarm-cursor.js?v=20261216d"></script>
+  <script src="script.js?v=20261217a"></script>
+  <script src="swarm-cursor.js?v=20261217a"></script>
 </body>
 </html>

@@ -36,7 +36,15 @@ const I18N = {
     depth_ready: 'READY :: SCROLL PARA ENTRAR AL TÚNEL',
     depth_unlocked: 'UNLOCKED :: CONTINUANDO A 0x01b ↓',
     card_pill: 'CLICK PARA INSPECCIONAR ↗',
-    repo_kicker: '0x01b // LS ~/REPOS :: ARCHIVO ADICIONAL',
+    courses_kicker: '0x01b // TREE ~/MATERIAS :: ÍNDICES POR PERIODO',
+    courses_title: 'Carpetas por Periodo y Materia',
+    courses_repo: 'VER ESTRUCTURA EN GITHUB ↗',
+    course_01_count: '01 proyecto',
+    course_01_desc: 'Home Staging DB System — Java 21, JavaFX, PostgreSQL 17 y PL/pgSQL.',
+    course_02_count: '06 proyectos',
+    course_02_desc: 'Sistema de Solicitudes Estudiantiles, Ecos del Umbral, EjemploSeg, Desert Platformer, Android SQLite y Prolog.',
+    course_open: 'Abrir índice de materia ↗',
+    repo_kicker: '0x01c // LS ~/REPOS :: ARCHIVO ADICIONAL',
     repo_title: 'Otros Proyectos en GitHub',
     repo_all: 'VER TODOS EN GITHUB ↗',
     repo_07_desc: '2026-2 · Lenguajes de Programación — App Android nativa en Java & Kotlin con persistencia SQLite (Contract/DbHelper) y tablas dinámicas.',
@@ -125,7 +133,15 @@ const I18N = {
     depth_ready: 'READY :: SCROLL TO ENTER TUNNEL',
     depth_unlocked: 'UNLOCKED :: CONTINUING TO 0x01b ↓',
     card_pill: 'CLICK TO INSPECT ↗',
-    repo_kicker: '0x01b // LS ~/REPOS :: MORE REPOSITORIES',
+    courses_kicker: '0x01b // TREE ~/COURSES :: TERM INDEXES',
+    courses_title: 'Folders by Term & Course',
+    courses_repo: 'VIEW STRUCTURE ON GITHUB ↗',
+    course_01_count: '01 project',
+    course_01_desc: 'Home Staging DB System — Java 21, JavaFX, PostgreSQL 17, and PL/pgSQL.',
+    course_02_count: '06 projects',
+    course_02_desc: 'Student Requests Portal, Ecos del Umbral, EjemploSeg, Desert Platformer, Android SQLite, and Prolog.',
+    course_open: 'Open course index ↗',
+    repo_kicker: '0x01c // LS ~/REPOS :: MORE REPOSITORIES',
     repo_title: 'More Projects on GitHub',
     repo_all: 'VIEW ALL ON GITHUB ↗',
     repo_07_desc: '2026-2 · Programming Languages — Native Android app in Java & Kotlin with local SQLite persistence (Contract/DbHelper) and dynamic table rendering.',
@@ -244,13 +260,14 @@ const PROJECTS = [
   {
     id: '03',
     addr: '0x03C8',
-    title: 'Net-Zero Supply Chain',
-    desc: 'Plataforma logística enfocada en sostenibilidad de cadenas de suministro desarrollada en SpaceHACK for Sustainability (ASU), con procesamiento de datos y reconocimiento de participación destacada.',
-    descEn: 'Sustainability-driven supply chain logistics platform built at SpaceHACK for Sustainability (ASU), featuring data processing and awarded an official notable participation distinction.',
-    stack: 'Data · Sustainability',
-    tags: ['Procesamiento de Datos', 'SpaceHACK ASU', 'Supply Chain', 'Innovación'],
-    layer: 'DATA / HACKATHON',
-    status: 'SPACEHACK ASU · EXTRACURRICULAR',
+    title: 'Sistema de Solicitudes Estudiantiles',
+    titleEn: 'Student Requests Portal',
+    desc: 'Proyecto integrador colaborativo en Laravel, PostgreSQL y SWI-Prolog para gestionar trámites académicos desde el portal del estudiante. Como contribuidor (Grupo 4), desarrollé la API del chatbot, persistencia en BD, seguridad, rutas de trámites y verificación de documentos en Prolog.',
+    descEn: 'Collaborative capstone web platform built with Laravel, PostgreSQL, and SWI-Prolog for managing academic requests from the student portal. As a contributor (Group 4), I built the chatbot API, database persistence, API security, request routes, and Prolog document verification.',
+    stack: 'Laravel · PHP · Prolog',
+    tags: ['Laravel', 'PHP', 'SWI-Prolog', 'PostgreSQL', 'Blade', 'API REST'],
+    layer: 'FULLSTACK / PROLOG API',
+    status: '2026-2 · LENGUAJES DE PROG.',
     year: '2026',
     accentDark: '#8ea89b',
     accentLight: '#547364',
@@ -260,8 +277,8 @@ const PROJECTS = [
     moodB: 'rgba(168, 196, 217, 0.06)',
     offsetX: -16,
     offsetY: 12,
-    image: 'assets/projects/03-netzero.jpg',
-    repo: 'https://github.com/becerrallan'
+    image: 'assets/projects/03-solicitudes-estudiantiles.jpg',
+    repo: 'https://github.com/sandbox-lab-david/proyecto-integrador'
   },
   {
     id: '04',
@@ -289,8 +306,8 @@ const PROJECTS = [
     id: '05',
     addr: '0x05E6',
     title: '2D Desert Platformer',
-    desc: 'Videojuego 2D en Unity y C# ambientado en el desierto: personaje saltando cactus de daño, hongos curativos, coleccionables, bandera meta y HUD de corazones con scripts modulares POO.',
-    descEn: 'Unity 2D desert platformer built with modular OOP C# scripts: cactus hazards, healing mushrooms, collectible coins, checkered goal flag, tilemaps, and a dynamic hearts HUD.',
+    desc: 'Videojuego de plataformas 2D en Unity 6 y C# con Tilemaps, obstáculos, hongos curativos, monedas, diamantes, llave, bandera meta y HUD dinámico de 4 corazones con puntaje implementados con scripts modulares POO.',
+    descEn: 'Unity 6 2D platformer built with modular OOP C# scripts: tilemaps, hazards, healing mushrooms, coins, diamonds, collectible key, goal flag, and a dynamic 4-heart & score HUD.',
     stack: 'C# · Unity',
     tags: ['C#', 'Unity 2D', 'POO', 'Tilemaps', 'Animaciones'],
     layer: 'GAME DEV / C#',
@@ -304,7 +321,7 @@ const PROJECTS = [
     moodB: 'rgba(168, 196, 217, 0.06)',
     offsetX: -12,
     offsetY: 6,
-    image: 'assets/projects/05-desert-platformer.jpg',
+    image: 'assets/projects/05-desert-platformer.png',
     repo: 'https://github.com/becerrallan/ProyectoLenguajes'
   },
   {
@@ -832,7 +849,7 @@ function openProjectModal(p) {
 
 /**
  * Renderiza las tarjetas de certificaciones verificadas filtradas por categoría.
- * @param {string} [filter='all'] - Categoría activa (`all`, `cloud`, `ai`, `security`).
+ * @param {string} [filter='all'] - Categoría activa (`all`, `cloud`, `ai-data`, `security`).
  */
 function renderCertificates(filter = 'all') {
   activeCertFilter = filter;
