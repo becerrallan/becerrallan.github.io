@@ -27,7 +27,6 @@
     '.filter-pill',
     '.cert-card',
     '.bento-card',
-    '.course-index-card',
     '.ssh-card',
     '.depth-dock',
     '.z-card.is-focal'

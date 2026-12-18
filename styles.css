@@ -751,7 +751,7 @@ button {
 
 .depth-track {
   position: relative;
-  height: 360vh;
+  height: 410vh;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -1141,94 +1141,6 @@ button {
   gap: 1.5rem;
   margin-bottom: 1.5rem;
   flex-wrap: wrap;
-}
-
-.repo-archive__head--sub {
-  margin-top: 2.75rem;
-}
-
-.course-index-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.course-index-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  padding: 1.25rem 1.35rem;
-  border: 1px solid var(--border);
-  background: var(--bg-elev);
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.course-index-card::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 2px;
-  height: 0;
-  background: var(--accent-green);
-  transform: translateY(-50%);
-  transition: height 0.25s var(--ease-out);
-}
-
-.course-index-card:hover {
-  background: var(--bg-card);
-  border-color: var(--border-strong);
-}
-
-.course-index-card:hover::before {
-  height: 62%;
-}
-
-.course-index-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  color: var(--text-dim);
-}
-
-.course-index-card:hover .course-index-card__dir {
-  color: var(--accent-green);
-}
-
-.course-index-card__count {
-  padding: 0.16rem 0.5rem;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text-muted);
-  border-radius: var(--radius-sm);
-}
-
-.course-index-card__name {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.course-index-card__desc {
-  font-size: 0.84rem;
-  color: var(--text-muted);
-  line-height: 1.45;
-}
-
-.course-index-card__link {
-  margin-top: 0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--accent-cyan);
-}
-
-.course-index-card:hover .course-index-card__link {
-  text-decoration: underline;
 }
 
 .repo-archive__title {
@@ -2448,8 +2360,7 @@ button {
   }
 
   .certs-grid,
-  .bento-grid,
-  .course-index-grid {
+  .bento-grid {
     grid-template-columns: 1fr;
   }
 
